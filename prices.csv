@@ -1,0 +1,470 @@
+﻿Фракция;Команда;Боец;OP 0.6;OP 0.7;Разница;Предел;Статус;Обоснование;ID
+Imperium;Angel of Death;Space Marine Captain;195;195;0;1;;Цена сохранена;angel-of-death-0
+Imperium;Angel of Death;Assault Intercessor Sergeant;185;185;0;1;;Цена сохранена;angel-of-death-1
+Imperium;Angel of Death;Intercessor Sergeant;175;175;0;1;;Цена сохранена;angel-of-death-2
+Imperium;Angel of Death;Assault Intercessor Grenadier;160;160;0;1;;Цена сохранена;angel-of-death-3
+Imperium;Angel of Death;Assault Intercessor Warrior;150;150;0;5;;Цена сохранена;angel-of-death-4
+Imperium;Angel of Death;Heavy Intercessor Gunner;175;175;0;1;;Цена сохранена;angel-of-death-5
+Imperium;Angel of Death;Intercessor Gunner;155;155;0;1;;Цена сохранена;angel-of-death-6
+Imperium;Angel of Death;Intercessor Warrior;145;145;0;5;;Цена сохранена;angel-of-death-7
+Imperium;Angel of Death;Eliminator Sniper;165;165;0;1;;Цена сохранена;angel-of-death-8
+Imperium;Battleclade;Battleclade Technoarcheologist;125;120;-5;1;;Коррекция для сохранения эталона команды;battleclade-0
+Imperium;Battleclade;Battleclade Auto-Proxy Servitor;90;90;0;1;;Цена сохранена;battleclade-1
+Imperium;Battleclade;Battleclade Breacher Servitor;100;100;0;1;;Цена сохранена;battleclade-2
+Imperium;Battleclade;Battleclade Combat Servitor;85;90;5;8;;Сильный залп по двум близким целям. Надбавка ограничена из-за короткой дальности;battleclade-3
+Imperium;Battleclade;Battleclade Gun Servitor;110;105;-5;2;;Коррекция для сохранения эталона команды;battleclade-4
+Imperium;Battleclade;Battleclade Servitor Underseer;110;110;0;1;;Цена сохранена;battleclade-5
+Imperium;Battleclade;Battleclade Technomedic Servitor;100;100;0;1;;Цена сохранена;battleclade-6
+Aeldari;Blades of Khaine;Dire Avenger Exarch;160;160;0;1;;Цена сохранена;blades-of-khaine-0
+Aeldari;Blades of Khaine;Dire Avenger Warrior;110;110;0;7;;Цена сохранена;blades-of-khaine-1
+Aeldari;Blades of Khaine;Howling Banshee Exarch;155;155;0;1;;Цена сохранена;blades-of-khaine-2
+Aeldari;Blades of Khaine;Howling Banshee Warrior;120;120;0;7;;Цена сохранена;blades-of-khaine-3
+Aeldari;Blades of Khaine;Striking Scorpion Exarch;155;155;0;1;;Цена сохранена;blades-of-khaine-4
+Aeldari;Blades of Khaine;Striking Scorpion Warrior;120;120;0;7;;Цена сохранена;blades-of-khaine-5
+Chaos;Blooded;Traitor Chieftain;90;85;-5;1;;Коррекция для сохранения эталона команды;blooded-0
+Chaos;Blooded;Traitor Brimstone Grenadier;65;65;0;1;;Цена сохранена;blooded-1
+Chaos;Blooded;Traitor Butcher;80;80;0;1;;Цена сохранена;blooded-2
+Chaos;Blooded;Traitor Commsman;80;80;0;1;;Цена сохранена;blooded-3
+Chaos;Blooded;Traitor Corpseman;80;75;-5;1;;Коррекция для сохранения эталона команды;blooded-4
+Chaos;Blooded;Traitor Enforcer;120;120;0;1;;Цена сохранена;blooded-5
+Chaos;Blooded;Traitor Flenser;70;70;0;1;;Цена сохранена;blooded-6
+Chaos;Blooded;Traitor Gunner;75;75;0;3;;Цена сохранена;blooded-7
+Chaos;Blooded;Traitor Ogryn;100;100;0;1;;Цена сохранена;blooded-8
+Chaos;Blooded;Traitor Sharpshooter;70;70;0;1;;Цена сохранена;blooded-9
+Chaos;Blooded;Traitor Thug;75;75;0;1;;Цена сохранена;blooded-10
+Chaos;Blooded;Traitor Trench Sweeper;70;70;0;1;;Цена сохранена;blooded-11
+Chaos;Blooded;Traitor Trooper;55;60;5;13;;Ограничить набор 12–13 дешёвых бойцов в одном отряде;blooded-12
+Tyranids;Brood Brother;Brood Brother Commander;95;95;0;1;;Цена сохранена;brood-brother-0
+Tyranids;Brood Brother;Brood Brother Agitator;80;80;0;1;;Цена сохранена;brood-brother-1
+Tyranids;Brood Brother;Brood Brother Gunner;70;70;0;3;;Цена сохранена;brood-brother-2
+Tyranids;Brood Brother;Brood Brother Iconward;80;80;0;1;;Цена сохранена;brood-brother-3
+Tyranids;Brood Brother;Brood Brother Knife Fighter;75;75;0;1;;Цена сохранена;brood-brother-4
+Tyranids;Brood Brother;Brood Brother Medic;75;75;0;1;;Цена сохранена;brood-brother-5
+Tyranids;Brood Brother;Brood Brother Sapper;70;70;0;1;;Цена сохранена;brood-brother-6
+Tyranids;Brood Brother;Brood Brother Sniper;80;80;0;1;;Цена сохранена;brood-brother-7
+Tyranids;Brood Brother;Brood Brother Trooper;55;60;5;12;;Ограничить набор 12–13 дешёвых бойцов в одном отряде;brood-brother-8
+Tyranids;Brood Brother;Brood Brother Veteran;70;70;0;1;;Цена сохранена;brood-brother-9
+Tyranids;Brood Brother;Brood Brother Vox-Operator;65;65;0;1;;Цена сохранена;brood-brother-10
+Tyranids;Brood Brother;Psychic Familiar;50;50;0;2;;Цена сохранена;brood-brother-11
+Tyranids;Brood Brother;Magus;135;135;0;1;;Цена сохранена;brood-brother-12
+Tyranids;Brood Brother;Patriarch;180;180;0;1;;Цена сохранена;brood-brother-13
+Tyranids;Brood Brother;Primus;125;125;0;1;;Цена сохранена;brood-brother-14
+Necrons;Canoptek Circle;Geomancer;180;180;0;1;;Цена сохранена;canoptek-circle-0
+Necrons;Canoptek Circle;Canoptek Macrocyte Accelerator;105;105;0;1;;Цена сохранена;canoptek-circle-1
+Necrons;Canoptek Circle;Canoptek Macrocyte Reanimator;120;120;0;1;;Цена сохранена;canoptek-circle-2
+Necrons;Canoptek Circle;Canoptek Macrocyte Warrior;85;85;0;3;;Цена сохранена;canoptek-circle-3
+Necrons;Canoptek Circle;Canoptek Tomb Crawler;170;170;0;2;;Цена сохранена;canoptek-circle-4
+Imperium;Celestian Insidiants;Insidiant Superior;135;135;0;1;;Цена сохранена;celestian-insidiants-0
+Imperium;Celestian Insidiants;Insidiant Abjuror;130;130;0;1;;Цена сохранена;celestian-insidiants-1
+Imperium;Celestian Insidiants;Insidiant Censor;105;105;0;1;;Цена сохранена;celestian-insidiants-2
+Imperium;Celestian Insidiants;Insidiant Cremator;105;105;0;2;;Цена сохранена;celestian-insidiants-3
+Imperium;Celestian Insidiants;Insidiant Denuncia;105;105;0;1;;Цена сохранена;celestian-insidiants-4
+Imperium;Celestian Insidiants;Insidiant Mortisanctus;110;110;0;1;;Цена сохранена;celestian-insidiants-5
+Imperium;Celestian Insidiants;Insidiant Reliquarius;105;105;0;1;;Цена сохранена;celestian-insidiants-6
+Imperium;Celestian Insidiants;Insidiant Warrior;100;100;0;8;;Цена сохранена;celestian-insidiants-7
+Chaos;Chaos Cult;Cult Demagogue;120;120;0;1;;Цена сохранена;chaos-cult-0
+Chaos;Chaos Cult;Blessed Blade;85;85;0;2;;Цена сохранена;chaos-cult-1
+Chaos;Chaos Cult;Iconarch;100;100;0;1;;Цена сохранена;chaos-cult-2
+Chaos;Chaos Cult;Mindwitch;70;70;0;1;;Цена сохранена;chaos-cult-3
+Chaos;Chaos Cult;Chaos Devotee;60;60;0;9;;Цена сохранена;chaos-cult-4
+Chaos;Chaos Cult;Chaos Mutant;;;;0;Мутация;Цена сохранена;chaos-cult-5
+Chaos;Chaos Cult;Chaos Torment;;;;0;Мутация;Цена сохранена;chaos-cult-6
+Aeldari;Corsair Voidscarred;Voidscarred Felarch;125;125;0;1;;Цена сохранена;corsair-voidscarred-0
+Aeldari;Corsair Voidscarred;Voidscarred Fate Dealer;100;100;0;1;;Цена сохранена;corsair-voidscarred-1
+Aeldari;Corsair Voidscarred;Voidscarred Gunner;95;95;0;1;;Цена сохранена;corsair-voidscarred-2
+Aeldari;Corsair Voidscarred;Voidscarred Heavy Gunner;105;105;0;1;;Цена сохранена;corsair-voidscarred-3
+Aeldari;Corsair Voidscarred;Voidscarred Kurnathi;110;110;0;1;;Цена сохранена;corsair-voidscarred-4
+Aeldari;Corsair Voidscarred;Voidscarred Kurnite Hunter;105;105;0;1;;Цена сохранена;corsair-voidscarred-5
+Aeldari;Corsair Voidscarred;Voidscarred Shade Runner;105;105;0;1;;Цена сохранена;corsair-voidscarred-6
+Aeldari;Corsair Voidscarred;Voidscarred Soul Weaver;125;125;0;1;;Цена сохранена;corsair-voidscarred-7
+Aeldari;Corsair Voidscarred;Voidscarred Starstorm Duellist;100;100;0;1;;Цена сохранена;corsair-voidscarred-8
+Aeldari;Corsair Voidscarred;Voidscarred Warrior;95;100;5;8;;До восьми копий со сменой боевой роли между сценариями;corsair-voidscarred-9
+Aeldari;Corsair Voidscarred;Voidscarred Way Seeker;125;125;0;1;;Цена сохранена;corsair-voidscarred-10
+Imperium;Death Korps;Death Korps Watchmaster;100;95;-5;1;;Компенсация четырёх мест Trooper без снижения цен ключевых аур;death-korps-0
+Imperium;Death Korps;Death Korps Bruiser;65;65;0;1;;Цена сохранена;death-korps-1
+Imperium;Death Korps;Death Korps Confidant;90;90;0;1;;Цена сохранена;death-korps-2
+Imperium;Death Korps;Death Korps Gunner;70;70;0;4;;Цена сохранена;death-korps-3
+Imperium;Death Korps;Death Korps Medic;70;70;0;1;;Цена сохранена;death-korps-4
+Imperium;Death Korps;Death Korps Sapper;75;70;-5;1;;Компенсация четырёх мест Trooper без снижения цен ключевых аур;death-korps-5
+Imperium;Death Korps;Death Korps Sniper;75;70;-5;1;;Компенсация четырёх мест Trooper без снижения цен ключевых аур;death-korps-6
+Imperium;Death Korps;Death Korps Spotter;75;70;-5;1;;Компенсация четырёх мест Trooper без снижения цен ключевых аур;death-korps-7
+Imperium;Death Korps;Death Korps Trooper;55;60;5;13;;13 копий в максимуме моделей Империума;death-korps-8
+Imperium;Death Korps;Death Korps Veteran;60;60;0;1;;Цена сохранена;death-korps-9
+Imperium;Death Korps;Death Korps Vox-Operator;75;75;0;1;;Цена сохранена;death-korps-10
+Imperium;Death Korps;Death Korps Zealot;80;80;0;1;;Цена сохранена;death-korps-11
+Imperium;Deathwatch;Deathwatch Watch Sergeant;215;215;0;1;;Цена сохранена;deathwatch-0
+Imperium;Deathwatch;Deathwatch Aegis Veteran;200;200;0;1;;Цена сохранена;deathwatch-1
+Imperium;Deathwatch;Deathwatch Blademaster Veteran;195;195;0;1;;Цена сохранена;deathwatch-2
+Imperium;Deathwatch;Deathwatch Bombard Veteran;195;195;0;1;;Цена сохранена;deathwatch-3
+Imperium;Deathwatch;Deathwatch Breacher Veteran;190;190;0;1;;Цена сохранена;deathwatch-4
+Imperium;Deathwatch;Deathwatch Demolisher Veteran;185;185;0;1;;Цена сохранена;deathwatch-5
+Imperium;Deathwatch;Deathwatch Disruptor Veteran;170;170;0;1;;Цена сохранена;deathwatch-6
+Imperium;Deathwatch;Deathwatch Gunner Veteran;195;195;0;1;;Цена сохранена;deathwatch-7
+Imperium;Deathwatch;Deathwatch Headtaker Veteran;185;185;0;1;;Цена сохранена;deathwatch-8
+Imperium;Deathwatch;Deathwatch Horde-Slayer Veteran;195;195;0;1;;Цена сохранена;deathwatch-9
+Imperium;Deathwatch;Deathwatch Marksman Veteran;185;185;0;1;;Цена сохранена;deathwatch-10
+Imperium;Elucidian Starstrider;Elucia Vhane;135;135;0;1;;Цена сохранена;elucidian-starstrider-0
+Imperium;Elucidian Starstrider;Canid;90;90;0;1;;Цена сохранена;elucidian-starstrider-1
+Imperium;Elucidian Starstrider;Death Cult Executioner;125;125;0;1;;Цена сохранена;elucidian-starstrider-2
+Imperium;Elucidian Starstrider;Lectro-Maester;100;100;0;1;;Цена сохранена;elucidian-starstrider-3
+Imperium;Elucidian Starstrider;Rejuvenat Adept;120;120;0;1;;Цена сохранена;elucidian-starstrider-4
+Imperium;Elucidian Starstrider;Voidmaster;90;90;0;1;;Цена сохранена;elucidian-starstrider-5
+Imperium;Elucidian Starstrider;Voidsman;85;85;0;4;;Цена сохранена;elucidian-starstrider-6
+Imperium;Exaction Squad;Arbites Proctor-exactant;105;105;0;1;;Цена сохранена;exaction-squad-0
+Imperium;Exaction Squad;Arbites Castigator;95;95;0;1;;Цена сохранена;exaction-squad-1
+Imperium;Exaction Squad;Arbites Chirurgant;90;90;0;1;;Цена сохранена;exaction-squad-2
+Imperium;Exaction Squad;Arbites Gunner;85;85;0;2;;Цена сохранена;exaction-squad-3
+Imperium;Exaction Squad;Arbites Leashmaster;90;90;0;1;;Цена сохранена;exaction-squad-4
+Imperium;Exaction Squad;R-VR Cyber-mastiff;75;75;0;1;;Цена сохранена;exaction-squad-5
+Imperium;Exaction Squad;Arbites Malocator;85;85;0;1;;Цена сохранена;exaction-squad-6
+Imperium;Exaction Squad;Arbites Marksman;95;95;0;1;;Цена сохранена;exaction-squad-7
+Imperium;Exaction Squad;Arbites Revelatum;95;95;0;1;;Цена сохранена;exaction-squad-8
+Imperium;Exaction Squad;Arbites Subductor;75;75;0;4;;Цена сохранена;exaction-squad-9
+Imperium;Exaction Squad;Arbites Vigilant;75;75;0;10;;Цена сохранена;exaction-squad-10
+Imperium;Exaction Squad;Arbites Vox-signifier;100;100;0;1;;Цена сохранена;exaction-squad-11
+Aeldari;Exodite Dragon Masters;Dragon Master Clanblade;260;260;0;1;;Цена сохранена;exodite-dragon-masters-0
+Aeldari;Exodite Dragon Masters;Dragon Master Leystalker;255;255;0;1;;Цена сохранена;exodite-dragon-masters-1
+Aeldari;Exodite Dragon Masters;Dragon Master Stonesinger;265;265;0;1;;Цена сохранена;exodite-dragon-masters-2
+Aeldari;Exodite Dragon Masters;Drakolithe;110;110;0;2;;Цена сохранена;exodite-dragon-masters-3
+T’au Empire;Farstalker Kinband;Kroot Kill-Broker;115;110;-5;1;;Сохранение цен дешёвых специалистов при пересчёте мест Warrior;farstalker-kinband-0
+T’au Empire;Farstalker Kinband;Kroot Bow-Hunter;85;85;0;1;;Цена сохранена;farstalker-kinband-1
+T’au Empire;Farstalker Kinband;Kroot Cold-Blood;85;85;0;1;;Цена сохранена;farstalker-kinband-2
+T’au Empire;Farstalker Kinband;Kroot Cut-Skin;80;80;0;1;;Цена сохранена;farstalker-kinband-3
+T’au Empire;Farstalker Kinband;Kroot Heavy Gunner;80;80;0;1;;Цена сохранена;farstalker-kinband-4
+T’au Empire;Farstalker Kinband;Kroot Hound;70;70;0;2;;Цена сохранена;farstalker-kinband-5
+T’au Empire;Farstalker Kinband;Kroot Long-Sight;90;85;-5;1;;Сохранение цен дешёвых специалистов при пересчёте мест Warrior;farstalker-kinband-6
+T’au Empire;Farstalker Kinband;Kroot Pistolier;85;85;0;1;;Цена сохранена;farstalker-kinband-7
+T’au Empire;Farstalker Kinband;Kroot Stalker;80;80;0;1;;Цена сохранена;farstalker-kinband-8
+T’au Empire;Farstalker Kinband;Kroot Tracker;90;85;-5;1;;Сохранение цен дешёвых специалистов при пересчёте мест Warrior;farstalker-kinband-9
+T’au Empire;Farstalker Kinband;Kroot Warrior;70;75;5;11;;До 11 бойцов в предельных составах Тау;farstalker-kinband-10
+Chaos;Fellgor Ravager;Fellgor Ironhorn;120;115;-5;1;;Коррекция для сохранения эталона команды;fellgor-ravager-0
+Chaos;Fellgor Ravager;Fellgor Deathknell;110;110;0;1;;Цена сохранена;fellgor-ravager-1
+Chaos;Fellgor Ravager;Fellgor Fluxbray;90;90;0;1;;Цена сохранена;fellgor-ravager-2
+Chaos;Fellgor Ravager;Fellgor Gnarlscar;90;90;0;1;;Цена сохранена;fellgor-ravager-3
+Chaos;Fellgor Ravager;Fellgor Gorehorn;95;95;0;1;;Цена сохранена;fellgor-ravager-4
+Chaos;Fellgor Ravager;Fellgor Herd-Goad;100;100;0;1;;Цена сохранена;fellgor-ravager-5
+Chaos;Fellgor Ravager;Fellgor Mangler;90;90;0;1;;Цена сохранена;fellgor-ravager-6
+Chaos;Fellgor Ravager;Fellgor Shaman;120;120;0;1;;Цена сохранена;fellgor-ravager-7
+Chaos;Fellgor Ravager;Fellgor Toxhorn;100;100;0;1;;Цена сохранена;fellgor-ravager-8
+Chaos;Fellgor Ravager;Fellgor Vandal;85;85;0;1;;Цена сохранена;fellgor-ravager-9
+Chaos;Fellgor Ravager;Fellgor Warrior;85;90;5;9;;Семь повторов в максимуме ближнего боя Хаоса;fellgor-ravager-10
+Chaos;Gellerpox Infected;Vulgrar Thrice-Cursed;155;155;0;1;;Цена сохранена;gellerpox-infected-0
+Chaos;Gellerpox Infected;Bloatspawn;125;125;0;1;;Цена сохранена;gellerpox-infected-1
+Chaos;Gellerpox Infected;Fleshscreamer;130;130;0;1;;Цена сохранена;gellerpox-infected-2
+Chaos;Gellerpox Infected;Lumberghast;130;130;0;1;;Цена сохранена;gellerpox-infected-3
+Chaos;Gellerpox Infected;Mutant;80;80;0;3;;Цена сохранена;gellerpox-infected-4
+Chaos;Gellerpox Infected;Glitchling;55;55;0;4;;Цена сохранена;gellerpox-infected-5
+Chaos;Gellerpox Infected;Cursemite;;;;0;Из экипировки;Цена сохранена;gellerpox-infected-6
+Chaos;Gellerpox Infected;Eyestinger Swarm;;;;0;Из экипировки;Цена сохранена;gellerpox-infected-7
+Chaos;Gellerpox Infected;Sludge-Grub;;;;0;Из экипировки;Цена сохранена;gellerpox-infected-8
+Chaos;Goremonger;Goremonger Blood Herald;155;155;0;1;;Цена сохранена;goremonger-0
+Chaos;Goremonger;Goremonger Aspirant;115;115;0;7;;Цена сохранена;goremonger-1
+Chaos;Goremonger;Goremonger Bloodtaker;115;115;0;1;;Цена сохранена;goremonger-2
+Chaos;Goremonger;Goremonger Impaler;120;120;0;1;;Цена сохранена;goremonger-3
+Chaos;Goremonger;Goremonger Inciter;125;125;0;1;;Цена сохранена;goremonger-4
+Chaos;Goremonger;Goremonger Skullclaimer;130;130;0;1;;Цена сохранена;goremonger-5
+Chaos;Goremonger;Goremonger Stalker;125;125;0;1;;Цена сохранена;goremonger-6
+Drukhari;Hand of the Archon;Kabalite Archsybarite;130;130;0;1;;Цена сохранена;hand-of-the-archon-0
+Drukhari;Hand of the Archon;Kabalite Agent;90;90;0;8;;Цена сохранена;hand-of-the-archon-1
+Drukhari;Hand of the Archon;Kabalite Crimson Duellist;120;120;0;1;;Цена сохранена;hand-of-the-archon-2
+Drukhari;Hand of the Archon;Kabalite Disciple of Yaelindra;105;105;0;1;;Цена сохранена;hand-of-the-archon-3
+Drukhari;Hand of the Archon;Kabalite Elixicant;120;120;0;1;;Цена сохранена;hand-of-the-archon-4
+Drukhari;Hand of the Archon;Kabalite Flayer;110;110;0;1;;Цена сохранена;hand-of-the-archon-5
+Drukhari;Hand of the Archon;Kabalite Gunner;105;105;0;1;;Цена сохранена;hand-of-the-archon-6
+Drukhari;Hand of the Archon;Kabalite Heavy Gunner;115;115;0;1;;Цена сохранена;hand-of-the-archon-7
+Drukhari;Hand of the Archon;Kabalite Skysplinter Assassin;105;105;0;1;;Цена сохранена;hand-of-the-archon-8
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Theyn;110;110;0;1;;Цена сохранена;hearthkyn-salvager-0
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Dôzr;95;95;0;1;;Цена сохранена;hearthkyn-salvager-1
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Field Medic;105;105;0;1;;Цена сохранена;hearthkyn-salvager-2
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Grenadier;85;85;0;1;;Цена сохранена;hearthkyn-salvager-3
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Gunner;90;90;0;3;;Цена сохранена;hearthkyn-salvager-4
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Jump Pack Warrior;105;105;0;1;;Цена сохранена;hearthkyn-salvager-5
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Kinlynk;110;110;0;1;;Цена сохранена;hearthkyn-salvager-6
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Kognitâar;105;105;0;1;;Цена сохранена;hearthkyn-salvager-7
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Lokâtr;100;100;0;1;;Цена сохранена;hearthkyn-salvager-8
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Lugger;90;90;0;1;;Цена сохранена;hearthkyn-salvager-9
+Leagues of Votann;Hearthkyn Salvager;Hearthkyn Warrior;75;80;5;9;;Много повторов в составах с высокой стойкостью за счёт брони;hearthkyn-salvager-10
+Leagues of Votann;Hernkyn Yaegir;Yaegir Theyn;120;120;0;1;;Цена сохранена;hernkyn-yaegir-0
+Leagues of Votann;Hernkyn Yaegir;Yaegir Bladekyn;105;105;0;1;;Цена сохранена;hernkyn-yaegir-1
+Leagues of Votann;Hernkyn Yaegir;Yaegir Bombast;95;95;0;1;;Цена сохранена;hernkyn-yaegir-2
+Leagues of Votann;Hernkyn Yaegir;Yaegir Gunner;95;95;0;1;;Цена сохранена;hernkyn-yaegir-3
+Leagues of Votann;Hernkyn Yaegir;Yaegir Ironbraek;95;95;0;1;;Цена сохранена;hernkyn-yaegir-4
+Leagues of Votann;Hernkyn Yaegir;Yaegir Riflekyn;105;105;0;1;;Цена сохранена;hernkyn-yaegir-5
+Leagues of Votann;Hernkyn Yaegir;Yaegir Tracker;115;115;0;1;;Цена сохранена;hernkyn-yaegir-6
+Leagues of Votann;Hernkyn Yaegir;Yaegir Warrior;90;90;0;9;;Цена сохранена;hernkyn-yaegir-7
+Necrons;Hierotek Circle;Chronomancer;185;185;0;1;;Цена сохранена;hierotek-circle-0
+Necrons;Hierotek Circle;Psychomancer;175;175;0;1;;Цена сохранена;hierotek-circle-1
+Necrons;Hierotek Circle;Technomancer;185;185;0;1;;Цена сохранена;hierotek-circle-2
+Necrons;Hierotek Circle;Plasmacyte Accelerator;80;80;0;1;;Цена сохранена;hierotek-circle-3
+Necrons;Hierotek Circle;Plasmacyte Reanimator;95;95;0;1;;Цена сохранена;hierotek-circle-4
+Necrons;Hierotek Circle;Apprentek;140;140;0;1;;Цена сохранена;hierotek-circle-5
+Necrons;Hierotek Circle;Deathmark;120;120;0;5;;Цена сохранена;hierotek-circle-6
+Necrons;Hierotek Circle;Immortal Despotek;140;140;0;1;;Цена сохранена;hierotek-circle-7
+Necrons;Hierotek Circle;Immortal Guardian;110;115;5;5;;Много повторов в составах с высокой стойкостью за счёт брони;hierotek-circle-8
+Imperium;Hunter Clade;Sicarian Ruststalker Princeps;115;115;0;1;;Цена сохранена;hunter-clade-0
+Imperium;Hunter Clade;Sicarian Infiltrator Princeps;120;120;0;1;;Цена сохранена;hunter-clade-1
+Imperium;Hunter Clade;Skitarii Ranger Alpha;105;105;0;1;;Цена сохранена;hunter-clade-2
+Imperium;Hunter Clade;Skitarii Vanguard Alpha;105;105;0;1;;Цена сохранена;hunter-clade-3
+Imperium;Hunter Clade;Sicarian Infiltrator Warrior;100;100;0;5;;Цена сохранена;hunter-clade-4
+Imperium;Hunter Clade;Sicarian Ruststalker Warrior;95;100;5;5;;Пять копий в максимуме рукопашной силы Империума;hunter-clade-5
+Imperium;Hunter Clade;Skitarii Ranger Diktat;100;100;0;1;;Цена сохранена;hunter-clade-6
+Imperium;Hunter Clade;Skitarii Ranger Gunner;95;95;0;3;;Цена сохранена;hunter-clade-7
+Imperium;Hunter Clade;Skitarii Ranger Surveyor;95;95;0;1;;Цена сохранена;hunter-clade-8
+Imperium;Hunter Clade;Skitarii Ranger Warrior;75;75;0;9;;Цена сохранена;hunter-clade-9
+Imperium;Hunter Clade;Skitarii Vanguard Diktat;100;100;0;1;;Цена сохранена;hunter-clade-10
+Imperium;Hunter Clade;Skitarii Vanguard Gunner;95;95;0;3;;Цена сохранена;hunter-clade-11
+Imperium;Hunter Clade;Skitarii Vanguard Surveyor;95;95;0;1;;Цена сохранена;hunter-clade-12
+Imperium;Hunter Clade;Skitarii Vanguard Warrior;75;75;0;9;;Цена сохранена;hunter-clade-13
+Imperium;Imperial Navy Breacher;Navis Sergeant-At-Arms;105;100;-5;1;;Коррекция для сохранения эталона команды;imperial-navy-breacher-0
+Imperium;Imperial Navy Breacher;Navis Armsman;75;75;0;10;;Цена сохранена;imperial-navy-breacher-1
+Imperium;Imperial Navy Breacher;Navis Axejack;90;90;0;1;;Цена сохранена;imperial-navy-breacher-2
+Imperium;Imperial Navy Breacher;Navis C.A.T. Unit;55;55;0;1;;Цена сохранена;imperial-navy-breacher-3
+Imperium;Imperial Navy Breacher;Navis Endurant;100;105;5;1;;Защитник с высокой эффективностью против базового залпа;imperial-navy-breacher-4
+Imperium;Imperial Navy Breacher;Navis Gheistskull;50;50;0;1;;Цена сохранена;imperial-navy-breacher-5
+Imperium;Imperial Navy Breacher;Navis Grenadier;80;80;0;1;;Цена сохранена;imperial-navy-breacher-6
+Imperium;Imperial Navy Breacher;Navis Gunner;90;90;0;2;;Цена сохранена;imperial-navy-breacher-7
+Imperium;Imperial Navy Breacher;Navis Hatchcutter;90;90;0;1;;Цена сохранена;imperial-navy-breacher-8
+Imperium;Imperial Navy Breacher;Navis Surveyor;90;90;0;1;;Цена сохранена;imperial-navy-breacher-9
+Imperium;Imperial Navy Breacher;Navis Void-Jammer;85;85;0;1;;Цена сохранена;imperial-navy-breacher-10
+Imperium;Inquisitorial Agent;Interrogator Agent;105;105;0;1;;Цена сохранена;inquisitorial-agent-0
+Imperium;Inquisitorial Agent;Tome-Skull;55;55;0;1;;Цена сохранена;inquisitorial-agent-1
+Imperium;Inquisitorial Agent;Autosavant Agent;70;70;0;1;;Цена сохранена;inquisitorial-agent-2
+Imperium;Inquisitorial Agent;Death World Veteran Agent;90;90;0;1;;Цена сохранена;inquisitorial-agent-3
+Imperium;Inquisitorial Agent;Enlightener Agent;90;90;0;1;;Цена сохранена;inquisitorial-agent-4
+Imperium;Inquisitorial Agent;Hexorcist Agent;80;80;0;1;;Цена сохранена;inquisitorial-agent-5
+Imperium;Inquisitorial Agent;Mystic Agent;80;80;0;1;;Цена сохранена;inquisitorial-agent-6
+Imperium;Inquisitorial Agent;Penal Legionnaire Agent;85;85;0;1;;Цена сохранена;inquisitorial-agent-7
+Imperium;Inquisitorial Agent;Pistolier Agent;80;80;0;1;;Цена сохранена;inquisitorial-agent-8
+Imperium;Inquisitorial Agent;Questkeeper Agent;85;85;0;1;;Цена сохранена;inquisitorial-agent-9
+Imperium;Inquisitorial Agent;Requisitioned Gun Servitor;90;90;0;2;;Цена сохранена;inquisitorial-agent-10
+Imperium;Inquisitorial Agent;Sister of Silence Prosecutor;85;85;0;0;Реквизиция;Цена сохранена;inquisitorial-agent-11
+Imperium;Inquisitorial Agent;Sister of Silence Vigilator;90;90;0;0;Реквизиция;Цена сохранена;inquisitorial-agent-12
+Imperium;Inquisitorial Agent;Sister of Silence Witchseeker;90;90;0;0;Реквизиция;Цена сохранена;inquisitorial-agent-13
+Imperium;Inquisitorial Agent;Tempestus Scion Gunner;95;95;0;0;Реквизиция;Цена сохранена;inquisitorial-agent-14
+Imperium;Inquisitorial Agent;Tempestus Scion Medic;95;95;0;0;Реквизиция;Цена сохранена;inquisitorial-agent-15
+Imperium;Inquisitorial Agent;Tempestus Scion Trooper;80;80;0;0;Реквизиция;Цена сохранена;inquisitorial-agent-16
+Imperium;Inquisitorial Agent;Tempestus Scion Vox-Operator;95;95;0;0;Реквизиция;Цена сохранена;inquisitorial-agent-17
+Imperium;Kasrkin;Kasrkin Sergeant;125;125;0;1;;Цена сохранена;kasrkin-0
+Imperium;Kasrkin;Kasrkin Combat Medic;110;110;0;1;;Цена сохранена;kasrkin-1
+Imperium;Kasrkin;Kasrkin Demo-Trooper;90;90;0;1;;Цена сохранена;kasrkin-2
+Imperium;Kasrkin;Kasrkin Gunner;95;95;0;4;;Цена сохранена;kasrkin-3
+Imperium;Kasrkin;Kasrkin Recon-Trooper;100;100;0;1;;Цена сохранена;kasrkin-4
+Imperium;Kasrkin;Kasrkin Sharpshooter;100;100;0;1;;Цена сохранена;kasrkin-5
+Imperium;Kasrkin;Kasrkin Trooper;80;80;0;9;;Цена сохранена;kasrkin-6
+Imperium;Kasrkin;Kasrkin Vox-Trooper;110;110;0;1;;Цена сохранена;kasrkin-7
+Orks;Kommandos;Kommando Boss Nob;145;145;0;1;;Цена сохранена;kommandos-0
+Orks;Kommandos;Kommando Bomb Squig;70;70;0;1;;Цена сохранена;kommandos-1
+Orks;Kommandos;Kommando Boy;85;85;0;9;;Цена сохранена;kommandos-2
+Orks;Kommandos;Kommando Breacha Boy;90;90;0;1;;Цена сохранена;kommandos-3
+Orks;Kommandos;Kommando Burna Boy;85;85;0;1;;Цена сохранена;kommandos-4
+Orks;Kommandos;Kommando Comms Boy;100;100;0;1;;Цена сохранена;kommandos-5
+Orks;Kommandos;Kommando Dakka Boy;85;85;0;1;;Цена сохранена;kommandos-6
+Orks;Kommandos;Kommando Grot;55;55;0;1;;Цена сохранена;kommandos-7
+Orks;Kommandos;Kommando Rokkit Boy;95;95;0;1;;Цена сохранена;kommandos-8
+Orks;Kommandos;Kommando Slasha Boy;95;95;0;1;;Цена сохранена;kommandos-9
+Orks;Kommandos;Kommando Snipa Boy;95;95;0;1;;Цена сохранена;kommandos-10
+Imperium;Legion of the Damned;Legionnaire Sergeant;155;155;0;1;;Цена сохранена;legion-of-the-damned-0
+Imperium;Legion of the Damned;Legionnaire Gunner;135;135;0;1;;Цена сохранена;legion-of-the-damned-1
+Imperium;Legion of the Damned;Legionnaire Ancient;125;125;0;1;;Цена сохранена;legion-of-the-damned-2
+Imperium;Legion of the Damned;Legionnaire Incinerator;125;125;0;1;;Цена сохранена;legion-of-the-damned-3
+Imperium;Legion of the Damned;Spectral Legionnaire;115;115;0;7;;Цена сохранена;legion-of-the-damned-4
+Chaos;Legionary;Legionary Aspiring Champion;180;180;0;1;;Цена сохранена;legionary-0
+Chaos;Legionary;Legionary Chosen;185;185;0;1;;Цена сохранена;legionary-1
+Chaos;Legionary;Legionary Anointed;165;165;0;1;;Цена сохранена;legionary-2
+Chaos;Legionary;Legionary Balefire Acolyte;165;165;0;1;;Цена сохранена;legionary-3
+Chaos;Legionary;Legionary Butcher;165;165;0;1;;Цена сохранена;legionary-4
+Chaos;Legionary;Legionary Gunner;155;155;0;1;;Цена сохранена;legionary-5
+Chaos;Legionary;Legionary Heavy Gunner;155;155;0;1;;Цена сохранена;legionary-6
+Chaos;Legionary;Legionary Icon Bearer;165;165;0;1;;Цена сохранена;legionary-7
+Chaos;Legionary;Legionary Shrivetalon;155;155;0;1;;Цена сохранена;legionary-8
+Chaos;Legionary;Legionary Warrior;150;150;0;5;;Цена сохранена;legionary-9
+Drukhari;Mandrakes;Mandrake Nightfiend;135;135;0;1;;Цена сохранена;mandrakes-0
+Drukhari;Mandrakes;Mandrake Abyssal;110;110;0;1;;Цена сохранена;mandrakes-1
+Drukhari;Mandrakes;Mandrake Chooser of The Flesh;120;120;0;1;;Цена сохранена;mandrakes-2
+Drukhari;Mandrakes;Mandrake Dirgemaw;115;115;0;1;;Цена сохранена;mandrakes-3
+Drukhari;Mandrakes;Mandrake Shadeweaver;120;120;0;1;;Цена сохранена;mandrakes-4
+Drukhari;Mandrakes;Mandrake Warrior;100;100;0;8;;Цена сохранена;mandrakes-5
+Chaos;Murderwing;Murderwing Chaos Lord;190;190;0;1;;Цена сохранена;murderwing-0
+Chaos;Murderwing;Murderwing Champion;170;170;0;1;;Цена сохранена;murderwing-1
+Chaos;Murderwing;Murderwing Curseclaw;155;155;0;1;;Цена сохранена;murderwing-2
+Chaos;Murderwing;Murderwing Depredator;155;155;0;1;;Цена сохранена;murderwing-3
+Chaos;Murderwing;Murderwing Huntmaster;165;165;0;1;;Цена сохранена;murderwing-4
+Chaos;Murderwing;Murderwing Raptor;150;150;0;5;;Цена сохранена;murderwing-5
+Chaos;Murderwing;Murderwing Shrieker;160;160;0;1;;Цена сохранена;murderwing-6
+Chaos;Murderwing;Murderwing Skysear;155;155;0;1;;Цена сохранена;murderwing-7
+Chaos;Murderwing;Murderwing Warp Talon;160;160;0;1;;Цена сохранена;murderwing-8
+Chaos;Nemesis Claw;Night Lord Visionary;185;185;0;1;;Цена сохранена;nemesis-claw-0
+Chaos;Nemesis Claw;Night Lord Fearmonger;160;160;0;1;;Цена сохранена;nemesis-claw-1
+Chaos;Nemesis Claw;Night Lord Gunner;160;160;0;1;;Цена сохранена;nemesis-claw-2
+Chaos;Nemesis Claw;Night Lord Heavy Gunner;155;155;0;1;;Цена сохранена;nemesis-claw-3
+Chaos;Nemesis Claw;Night Lord Screecher;160;160;0;1;;Цена сохранена;nemesis-claw-4
+Chaos;Nemesis Claw;Night Lord Skinthief;165;165;0;1;;Цена сохранена;nemesis-claw-5
+Chaos;Nemesis Claw;Night Lord Ventrilokar;170;170;0;1;;Цена сохранена;nemesis-claw-6
+Chaos;Nemesis Claw;Night Lord Warrior;150;150;0;5;;Цена сохранена;nemesis-claw-7
+Orks;Nobz Mob;Killa Boss;175;175;0;1;;Цена сохранена;nobz-mob-0
+Orks;Nobz Mob;Boss Nob;140;140;0;4;;Цена сохранена;nobz-mob-1
+Orks;Nobz Mob;Dakka Boss;135;135;0;1;;Цена сохранена;nobz-mob-2
+Orks;Nobz Mob;Hacka Boss;145;145;0;1;;Цена сохранена;nobz-mob-3
+Orks;Nobz Mob;Klaw Boss;140;140;0;1;;Цена сохранена;nobz-mob-4
+Orks;Nobz Mob;Klobber Boss;145;145;0;1;;Цена сохранена;nobz-mob-5
+Orks;Nobz Mob;Skorcha Boss;145;145;0;1;;Цена сохранена;nobz-mob-6
+Orks;Nobz Mob;Bomb Grot;85;85;0;1;;Цена сохранена;nobz-mob-7
+Orks;Nobz Mob;Knife Grot;75;75;0;1;;Цена сохранена;nobz-mob-8
+Orks;Nobz Mob;Gun Grot;90;90;0;1;;Цена сохранена;nobz-mob-9
+Imperium;Novitiates;Novitiate Superior;135;135;0;1;;Цена сохранена;novitiates-0
+Imperium;Novitiates;Novitiate Condemnor;95;95;0;1;;Цена сохранена;novitiates-1
+Imperium;Novitiates;Novitiate Dialogus;90;90;0;1;;Цена сохранена;novitiates-2
+Imperium;Novitiates;Novitiate Duellist;95;95;0;1;;Цена сохранена;novitiates-3
+Imperium;Novitiates;Novitiate Exactor;115;115;0;1;;Цена сохранена;novitiates-4
+Imperium;Novitiates;Novitiate Hospitaller;95;95;0;1;;Цена сохранена;novitiates-5
+Imperium;Novitiates;Novitiate Militant;80;80;0;9;;Цена сохранена;novitiates-6
+Imperium;Novitiates;Novitiate Penitent;90;90;0;1;;Цена сохранена;novitiates-7
+Imperium;Novitiates;Novitiate Preceptor;105;105;0;1;;Цена сохранена;novitiates-8
+Imperium;Novitiates;Novitiate Pronatus;80;80;0;1;;Цена сохранена;novitiates-9
+Imperium;Novitiates;Novitiate Purgatus;90;90;0;2;;Цена сохранена;novitiates-10
+Imperium;Novitiates;Novitiate Reliquarius;80;80;0;1;;Цена сохранена;novitiates-11
+T’au Empire;Pathfinders;Shas’ui Pathfinder;110;110;0;1;;Цена сохранена;pathfinders-0
+T’au Empire;Pathfinders;Shas’la Pathfinder;70;70;0;11;;Цена сохранена;pathfinders-1
+T’au Empire;Pathfinders;Blooded Pathfinder;85;85;0;1;;Цена сохранена;pathfinders-2
+T’au Empire;Pathfinders;Drone Controller Pathfinder;80;80;0;1;;Цена сохранена;pathfinders-3
+T’au Empire;Pathfinders;Transpectral Interference Pathfinder;85;85;0;1;;Цена сохранена;pathfinders-4
+T’au Empire;Pathfinders;Assault Grenadier Pathfinder;85;85;0;1;;Цена сохранена;pathfinders-5
+T’au Empire;Pathfinders;Comms Specialist Pathfinder;90;90;0;1;;Цена сохранена;pathfinders-6
+T’au Empire;Pathfinders;Medical Technician Pathfinder;90;90;0;1;;Цена сохранена;pathfinders-7
+T’au Empire;Pathfinders;Weapons Expert Pathfinder;75;75;0;2;;Цена сохранена;pathfinders-8
+T’au Empire;Pathfinders;Marksman Pathfinder;85;85;0;1;;Цена сохранена;pathfinders-9
+T’au Empire;Pathfinders;MB3 Recon Drone;120;120;0;1;;Цена сохранена;pathfinders-10
+T’au Empire;Pathfinders;MV1 Gun Drone;70;70;0;1;;Цена сохранена;pathfinders-11
+T’au Empire;Pathfinders;MV4 Shield Drone;55;60;5;1;;Дешёвые активации в максимумах численности и стойкости Тау;pathfinders-12
+T’au Empire;Pathfinders;MV7 Marker Drone;55;60;5;1;;Дешёвые активации в максимумах численности и стойкости Тау;pathfinders-13
+T’au Empire;Pathfinders;MV31 Pulse Accelerator Drone;65;65;0;1;;Цена сохранена;pathfinders-14
+T’au Empire;Pathfinders;MV33 Grav-inhibitor Drone;55;60;5;1;;Дешёвые активации в максимумах численности и стойкости Тау;pathfinders-15
+Imperium;Phobos Strike Team;Infiltrator Sergeant;170;170;0;1;;Цена сохранена;phobos-strike-team-0
+Imperium;Phobos Strike Team;Infiltrator Commsman;165;165;0;1;;Цена сохранена;phobos-strike-team-1
+Imperium;Phobos Strike Team;Infiltrator Helix Adept;170;170;0;1;;Цена сохранена;phobos-strike-team-2
+Imperium;Phobos Strike Team;Infiltrator Saboteur;155;155;0;1;;Цена сохранена;phobos-strike-team-3
+Imperium;Phobos Strike Team;Infiltrator Veteran;150;150;0;1;;Цена сохранена;phobos-strike-team-4
+Imperium;Phobos Strike Team;Infiltrator Voxbreaker;160;160;0;1;;Цена сохранена;phobos-strike-team-5
+Imperium;Phobos Strike Team;Infiltrator Warrior;145;145;0;5;;Цена сохранена;phobos-strike-team-6
+Imperium;Phobos Strike Team;Incursor Sergeant;170;170;0;1;;Цена сохранена;phobos-strike-team-7
+Imperium;Phobos Strike Team;Incursor Marksman;155;155;0;1;;Цена сохранена;phobos-strike-team-8
+Imperium;Phobos Strike Team;Incursor Minelayer;150;150;0;1;;Цена сохранена;phobos-strike-team-9
+Imperium;Phobos Strike Team;Incursor Warrior;145;145;0;5;;Цена сохранена;phobos-strike-team-10
+Imperium;Phobos Strike Team;Reiver Sergeant;185;185;0;1;;Цена сохранена;phobos-strike-team-11
+Imperium;Phobos Strike Team;Reiver Warrior;160;160;0;5;;Цена сохранена;phobos-strike-team-12
+Chaos;Plague Marines;Plague Marine Champion;185;185;0;1;;Цена сохранена;plague-marines-0
+Chaos;Plague Marines;Plague Marine Bombardier;155;155;0;1;;Цена сохранена;plague-marines-1
+Chaos;Plague Marines;Plague Marine Fighter;165;165;0;1;;Цена сохранена;plague-marines-2
+Chaos;Plague Marines;Plague Marine Heavy Gunner;160;160;0;1;;Цена сохранена;plague-marines-3
+Chaos;Plague Marines;Plague Marine Icon Bearer;165;165;0;1;;Цена сохранена;plague-marines-4
+Chaos;Plague Marines;Malignant Plaguecaster;170;170;0;1;;Цена сохранена;plague-marines-5
+Chaos;Plague Marines;Plague Marine Warrior;145;145;0;1;;Цена сохранена;plague-marines-6
+Imperium;Ratlings;Ratling Fixer;105;100;-5;1;;Компенсация надбавки снайперам с сохранением цены Bullgryn;ratlings-0
+Imperium;Ratlings;Ratling Battlemutt;65;65;0;1;;Цена сохранена;ratlings-1
+Imperium;Ratlings;Bullgryn;110;110;0;3;;Цена сохранена;ratlings-2
+Imperium;Ratlings;Ogryn;100;100;0;3;;Цена сохранена;ratlings-3
+Imperium;Ratlings;Ratling Big Shot;80;80;0;1;;Цена сохранена;ratlings-4
+Imperium;Ratlings;Ratling Bomber;85;80;-5;1;;Компенсация надбавки снайперам с сохранением цены Bullgryn;ratlings-5
+Imperium;Ratlings;Ratling Hardbit;75;75;0;1;;Цена сохранена;ratlings-6
+Imperium;Ratlings;Ratling Raider;75;75;0;1;;Цена сохранена;ratlings-7
+Imperium;Ratlings;Ratling Sneak;75;75;0;1;;Цена сохранена;ratlings-8
+Imperium;Ratlings;Ratling Sniper;75;80;5;10;;Высокий стационарный урон по одиночной цели;ratlings-9
+Imperium;Ratlings;Ratling Spotter;90;90;0;1;;Цена сохранена;ratlings-10
+Imperium;Ratlings;Ratling Stashmaster;80;80;0;1;;Цена сохранена;ratlings-11
+Imperium;Ratlings;Ratling Vox-Thief;80;80;0;1;;Цена сохранена;ratlings-12
+Tyranids;Raveners;Ravener Prime;215;215;0;1;;Цена сохранена;raveners-0
+Tyranids;Raveners;Ravener Felltalon;195;195;0;1;;Цена сохранена;raveners-1
+Tyranids;Raveners;Ravener Tremorscythe;200;200;0;1;;Цена сохранена;raveners-2
+Tyranids;Raveners;Ravener Venomspitter;190;190;0;1;;Цена сохранена;raveners-3
+Tyranids;Raveners;Ravener Warrior;185;185;0;4;;Цена сохранена;raveners-4
+Tyranids;Raveners;Ravener Wrecker;200;200;0;1;;Цена сохранена;raveners-5
+Imperium;Sanctifiers;Sanctifier Confessor;105;100;-5;1;;Компенсация роста цен Preacher в эталонной команде;sanctifiers-0
+Imperium;Sanctifiers;Sanctifier Cherub;70;70;0;1;;Цена сохранена;sanctifiers-1
+Imperium;Sanctifiers;Sanctifier Conflagrator;80;85;5;1;;Сильный залп по двум близким целям. Надбавка ограничена из-за короткой дальности;sanctifiers-2
+Imperium;Sanctifiers;Sanctifier Death Cult Assassin;110;105;-5;1;;Компенсация роста цен Preacher в эталонной команде;sanctifiers-3
+Imperium;Sanctifiers;Sanctifier Drill Abbot;85;85;0;1;;Цена сохранена;sanctifiers-4
+Imperium;Sanctifiers;Sanctifier Persecutor;95;90;-5;1;;Компенсация роста цен Preacher в эталонной команде;sanctifiers-5
+Imperium;Sanctifiers;Sanctifier Miraculist;100;95;-5;1;;Компенсация роста цен Preacher в эталонной команде;sanctifiers-6
+Imperium;Sanctifiers;Sanctifier Missionary;90;90;0;1;;Цена сохранена;sanctifiers-7
+Imperium;Sanctifiers;Sanctifier Preacher;85;90;5;4;;Четыре огнемёта в залпе по группе;sanctifiers-8
+Imperium;Sanctifiers;Sanctifier Reliquant;90;90;0;1;;Цена сохранена;sanctifiers-9
+Imperium;Sanctifiers;Sanctifier Salvationist;80;80;0;1;;Цена сохранена;sanctifiers-10
+Imperium;Scout Squad;Scout Sergeant;150;150;0;1;;Цена сохранена;scout-squad-0
+Imperium;Scout Squad;Scout Heavy Gunner;110;110;0;2;;Цена сохранена;scout-squad-1
+Imperium;Scout Squad;Scout Hunter;110;110;0;1;;Цена сохранена;scout-squad-2
+Imperium;Scout Squad;Scout Sniper;110;110;0;1;;Цена сохранена;scout-squad-3
+Imperium;Scout Squad;Scout Tracker;110;110;0;1;;Цена сохранена;scout-squad-4
+Imperium;Scout Squad;Scout Warrior;100;100;0;8;;Цена сохранена;scout-squad-5
+Imperium;Spectre Squad;Spectre Veteran Sergeant;100;100;0;1;;Цена сохранена;spectre-squad-0
+Imperium;Spectre Squad;Spectre Vox-Relay Beacon;45;45;0;1;;Цена сохранена;spectre-squad-1
+Imperium;Spectre Squad;Spectre Field Medicae;100;100;0;1;;Цена сохранена;spectre-squad-2
+Imperium;Spectre Squad;Spectre Grenadier;75;75;0;1;;Цена сохранена;spectre-squad-3
+Imperium;Spectre Squad;Spectre Guide;95;95;0;1;;Цена сохранена;spectre-squad-4
+Imperium;Spectre Squad;Spectre Gunner;95;95;0;1;;Цена сохранена;spectre-squad-5
+Imperium;Spectre Squad;Spectre Heavy Gunner;95;95;0;1;;Цена сохранена;spectre-squad-6
+Imperium;Spectre Squad;Spectre Loader;115;115;0;1;;Цена сохранена;spectre-squad-7
+Imperium;Spectre Squad;Spectre Sharpshooter;95;95;0;1;;Цена сохранена;spectre-squad-8
+Imperium;Spectre Squad;Spectre Stub-Gunner;85;85;0;1;;Цена сохранена;spectre-squad-9
+Imperium;Spectre Squad;Spectre Trooper;70;70;0;9;;Цена сохранена;spectre-squad-10
+Imperium;Spectre Squad;Spectre Vox-Operator;100;100;0;1;;Цена сохранена;spectre-squad-11
+Imperium;Tempestus Aquilons;Aquilon Tempestor;130;130;0;1;;Цена сохранена;tempestus-aquilons-0
+Imperium;Tempestus Aquilons;Aquilon Grenadier;85;85;0;1;;Цена сохранена;tempestus-aquilons-1
+Imperium;Tempestus Aquilons;Aquilon Gunfighter;85;85;0;1;;Цена сохранена;tempestus-aquilons-2
+Imperium;Tempestus Aquilons;Aquilon Gunner;95;95;0;2;;Цена сохранена;tempestus-aquilons-3
+Imperium;Tempestus Aquilons;Aquilon Marksman;95;95;0;1;;Цена сохранена;tempestus-aquilons-4
+Imperium;Tempestus Aquilons;Aquilon Precursor;90;90;0;1;;Цена сохранена;tempestus-aquilons-5
+Imperium;Tempestus Aquilons;Aquilon Servo‑Sentry;85;85;0;1;;Цена сохранена;tempestus-aquilons-6
+Imperium;Tempestus Aquilons;Aquilon Trooper;80;80;0;9;;Цена сохранена;tempestus-aquilons-7
+T’au Empire;Vespid Stingwings;Vespid Strain Leader;115;115;0;1;;Цена сохранена;vespid-stingwings-0
+T’au Empire;Vespid Stingwings;Oversight Drone;80;80;0;1;;Цена сохранена;vespid-stingwings-1
+T’au Empire;Vespid Stingwings;Vespid Longsting;110;110;0;1;;Цена сохранена;vespid-stingwings-2
+T’au Empire;Vespid Stingwings;Vespid Shadestrain;105;105;0;1;;Цена сохранена;vespid-stingwings-3
+T’au Empire;Vespid Stingwings;Vespid Skyblast;90;90;0;1;;Цена сохранена;vespid-stingwings-4
+T’au Empire;Vespid Stingwings;Vespid Swarmguard;100;100;0;1;;Цена сохранена;vespid-stingwings-5
+T’au Empire;Vespid Stingwings;Vespid Warrior;80;80;0;9;;Цена сохранена;vespid-stingwings-6
+Aeldari;Void-dancer Troupe;Lead Player;145;145;0;1;;Цена сохранена;void-dancer-troupe-0
+Aeldari;Void-dancer Troupe;Death Jester;125;125;0;1;;Цена сохранена;void-dancer-troupe-1
+Aeldari;Void-dancer Troupe;Player;120;120;0;7;;Цена сохранена;void-dancer-troupe-2
+Aeldari;Void-dancer Troupe;Shadowseer;130;130;0;1;;Цена сохранена;void-dancer-troupe-3
+Chaos;Warpcoven;Sorcerer of Destiny;205;205;0;1;;Цена сохранена;warpcoven-0
+Chaos;Warpcoven;Sorcerer of Tempyrion;205;205;0;1;;Цена сохранена;warpcoven-1
+Chaos;Warpcoven;Sorcerer of Warpfire;190;190;0;1;;Цена сохранена;warpcoven-2
+Chaos;Warpcoven;Rubric Marine Gunner;170;170;0;1;;Цена сохранена;warpcoven-3
+Chaos;Warpcoven;Rubric Marine Icon Bearer;165;165;0;1;;Цена сохранена;warpcoven-4
+Chaos;Warpcoven;Rubric Marine Warrior;150;150;0;4;;Цена сохранена;warpcoven-5
+Chaos;Warpcoven;Tzaangor Champion;110;110;0;1;;Цена сохранена;warpcoven-6
+Chaos;Warpcoven;Tzaangor Horn Bearer;100;100;0;1;;Цена сохранена;warpcoven-7
+Chaos;Warpcoven;Tzaangor Icon Bearer;95;95;0;1;;Цена сохранена;warpcoven-8
+Chaos;Warpcoven;Tzaangor Warrior;95;95;0;5;;Цена сохранена;warpcoven-9
+Imperium;Wolf Scouts;Wolf Scout Pack Leader;190;190;0;1;;Цена сохранена;wolf-scouts-0
+Imperium;Wolf Scouts;Wolf Scout Fangbearer;190;190;0;1;;Цена сохранена;wolf-scouts-1
+Imperium;Wolf Scouts;Wolf Scout Frosteye;155;155;0;1;;Цена сохранена;wolf-scouts-2
+Imperium;Wolf Scouts;Wolf Scout Gunner;160;160;0;1;;Цена сохранена;wolf-scouts-3
+Imperium;Wolf Scouts;Wolf Scout Hunter;155;155;0;5;;Цена сохранена;wolf-scouts-4
+Imperium;Wolf Scouts;Wolf Scout Rune Priest Skjald;175;175;0;1;;Цена сохранена;wolf-scouts-5
+Imperium;Wolf Scouts;Wolf Scout Trapmaster;170;170;0;1;;Цена сохранена;wolf-scouts-6
+Imperium;Wolf Scouts;Wolf Scout Fenrisian Wolf;115;115;0;1;;Цена сохранена;wolf-scouts-7
+Orks;Wrecka Krew;Wrecka Boss Nob;160;160;0;1;;Цена сохранена;wrecka-krew-0
+Orks;Wrecka Krew;Wrecka Bomb Squig;95;95;0;2;;Цена сохранена;wrecka-krew-1
+Orks;Wrecka Krew;Breaka Boy Demolisha;125;125;0;1;;Цена сохранена;wrecka-krew-2
+Orks;Wrecka Krew;Breaka Boy Fighter;120;120;0;5;;Цена сохранена;wrecka-krew-3
+Orks;Wrecka Krew;Breaka Boy Krusha;125;125;0;1;;Цена сохранена;wrecka-krew-4
+Orks;Wrecka Krew;Tankbusta Gunner;130;130;0;5;;Цена сохранена;wrecka-krew-5
+Orks;Wrecka Krew;Tankbusta Rokkiteer;130;130;0;1;;Цена сохранена;wrecka-krew-6
+Tyranids;Wyrmblade;Neophyte Leader;105;105;0;1;;Цена сохранена;wyrmblade-0
+Tyranids;Wyrmblade;Kelermorph;110;110;0;1;;Цена сохранена;wyrmblade-1
+Tyranids;Wyrmblade;Locus;125;125;0;1;;Цена сохранена;wyrmblade-2
+Tyranids;Wyrmblade;Neophyte Gunner;70;70;0;2;;Цена сохранена;wyrmblade-3
+Tyranids;Wyrmblade;Neophyte Heavy Gunner;80;80;0;2;;Цена сохранена;wyrmblade-4
+Tyranids;Wyrmblade;Neophyte Icon Bearer;75;75;0;1;;Цена сохранена;wyrmblade-5
+Tyranids;Wyrmblade;Sanctus Sniper;115;115;0;1;;Цена сохранена;wyrmblade-6
+Tyranids;Wyrmblade;Sanctus Talon;115;115;0;1;;Цена сохранена;wyrmblade-7
+Tyranids;Wyrmblade;Neophyte Warrior;65;65;0;13;;Цена сохранена;wyrmblade-8
+T’au Empire;XV26 Stealth Battlesuits;XV26 Shas’Vre;175;175;0;1;;Цена сохранена;xv26-stealth-battlesuits-0
+T’au Empire;XV26 Stealth Battlesuits;XV26 Designator;170;170;0;1;;Цена сохранена;xv26-stealth-battlesuits-1
+T’au Empire;XV26 Stealth Battlesuits;XV26 Infiltrator;135;135;0;4;;Цена сохранена;xv26-stealth-battlesuits-2
+T’au Empire;XV26 Stealth Battlesuits;XV26 Liberator;155;155;0;1;;Цена сохранена;xv26-stealth-battlesuits-3
+T’au Empire;XV26 Stealth Battlesuits;XV26 Lodestar;155;155;0;1;;Цена сохранена;xv26-stealth-battlesuits-4
+T’au Empire;XV26 Stealth Battlesuits;XV26 Neutraliser;180;180;0;1;;Цена сохранена;xv26-stealth-battlesuits-5
+T’au Empire;XV26 Stealth Battlesuits;MV15 Gun Drone;85;85;0;1;;Цена сохранена;xv26-stealth-battlesuits-6
+T’au Empire;XV26 Stealth Battlesuits;MV75 Marker Drone;80;80;0;1;;Цена сохранена;xv26-stealth-battlesuits-7

@@ -1,0 +1,157 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KT Mix • очки и составы</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:930px;background:#10191e;color:#eef2ee;font:16px/1.48 system-ui;padding:16px 14px 120px}h1{font-size:30px;letter-spacing:-1px;margin:6px 0}h2{font-size:22px;margin:10px 0}small,.dim{font-size:13px;color:#b5c5c9}b,a,.pt{color:#ffb36e}button,select,input{font:inherit;color:inherit;background:#20313b;border:1px solid #42535d;border-radius:8px;padding:9px;min-width:0}button,summary{cursor:pointer}button:active,button:hover{background:#345260}select,input{width:100%;margin:4px 0}button:disabled{opacity:.32}article,details.panel{padding:13px;background:#17252d;border-radius:12px;margin:10px 0}summary{font-weight:600}p{margin:8px 0 15px}.row{display:flex;align-items:center;gap:7px;border-top:1px solid #34424a;padding:11px 0}.row details,.grow{flex:1;min-width:0}.row summary{overflow-wrap:anywhere}.row button{width:36px;padding:7px 0}.pt{font-weight:bold;font-size:18px}.tag{color:#7bdfc9;font-weight:600;font-size:13px;letter-spacing:1px}footer{position:fixed;bottom:0;left:0;right:0;background:#25414c;padding:10px;box-shadow:0 -4px 20px #0005}footer>div{max-width:900px;margin:auto;display:flex;align-items:center;gap:10px}#total{font-weight:bold;font-size:19px}#cart{max-height:53vh;overflow:auto}#cart:empty{display:none}.warn{color:#ffac91}#all div{padding:6px 0;border-bottom:1px solid #43515a}#all button{padding:4px;font-size:14px}em{color:#9fe0d3;font-style:normal}a{overflow-wrap:anywhere}button{touch-action:manipulation}
+.hero{background:linear-gradient(125deg,#203f43,#17252d);border-radius:16px;padding:16px;margin:16px 0}.strip,nav{display:flex;gap:6px;justify-content:space-between;font-size:14px}.strip{padding:9px 0 16px}.strip b{font-size:21px;display:block}nav button{flex:auto;padding:10px 4px}nav button:last-child{background:#87e2cc;color:#102729;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 3px;text-align:right}td:first-child,th:first-child{text-align:left}tr,.grid{border-bottom:1px solid #354953}.grid{display:grid;grid-template-columns:1.55fr repeat(3,1fr);padding:12px 0;font-size:clamp(12px,3.55vw,16px);text-align:right;font-variant-numeric:tabular-nums}.grid span:first-child{text-align:left}.grid::-webkit-details-marker{display:none}#comp details{margin-bottom:5px}#comp{margin-bottom:15px}.row,td,button,summary{overflow-wrap:anywhere}#cart{display:block}#cart:empty{display:none}#builder,details{scroll-margin:10px}@media(max-width:420px){#total{font-size:15px}body{padding:12px 10px 145px}footer{padding:8px}#cart{max-height:46vh}}
+</style>
+<body><div class="tag">KILL TEAM  /  3-Я РЕДАКЦИЯ  •  0.7</div><h1>Смешанные отряды</h1>
+<div class="dim">20 декабря 2026 · Неофициальная модель · 9 фракций · 50 команд · 469 карточек</div>
+<noscript>Для работы конструктора откройте распакованный index.html в браузере с JavaScript.</noscript>
+<section class="hero">
+<div class="tag">ИДЕЯ РЕЖИМА</div>
+<p>Собери свой отряд внутри одной фракции. Например, к стелс-костюмам XV26 можно добавить медика следопытов и веспидов. Штатные составы служат ориентиром для цен.</p>
+<div class="strip"><span><b>1 000</b> OP</span><span><b>6</b> APts</span><span><b>2–3</b> команды</span></div>
+<details><summary>Как собрать отряд</summary>
+<p>Выбери до одного лидера из штатных LEADER. Соблюдай лимиты копий и условия выбора бойцов. Цена карточки фиксирована с шагом 5 OP. Остаток бюджета сгорает.</p>
+<p>Сложи APts отдельных оружий. Для каждого возьми самый дорогой профиль без Limited. Piercing Crits 1 стоит 1, Piercing 1 и Piercing Crits 2 стоят 2, Piercing 2 стоит 3. Limited учтён в цене бойца.</p>
+<p>Из представленных команд возьми до 4 стратегических и 4 тактических уловок. Экипировка — до 5 предметов для двух команд или 6 для трёх. Универсальных среди них максимум 4.</p>
+<p>Правила команды действуют на своих. Общая поддержка с карточек распространяется на фракцию. Самоэффекты, конкретные адресаты и запреты сохраняются. Медицину и ремонт проверяй раздельно.</p>
+<small>Счётчик проверяет основные лимиты. Проверь вручную условия совместного выбора оружия и бойцов, уловки и экипировку.</small></details>
+</section>
+<nav><button onclick="jump('prices')">Цены</button><button onclick="jump('stress')">Стресс-тест</button><button onclick="jump('builder')">Собрать</button></nav>
+<details class="panel" id="prices"><summary>Цены оперативников</summary><select id="plist" aria-label="Команда для прайса"></select><div id="pbody"></div><button onclick="go(+$('plist').value);jump('builder')">К карточкам команды ↓</button></details>
+<details class="panel" id="stress"><summary>Стресс-тест · 9 фракций × 8 показателей</summary>
+<p>Для каждой строки отдельно искали максимум. Нажми на фракцию, чтобы сравнить два состава. Эталон — лучший результат одной штатной команды фракции без лимита APts.</p>
+<select id="metric" aria-label="Показатель"></select><p class="dim" id="hint"></p><div id="comp"></div>
+<small>Считаем один лучший повторяемый профиль на бойца по открытой цели. Нет перемещений, дистанций, укрытий, усилений, ответных действий и очков миссии. Учтена часть оружейных правил и ограничений набора. Один из возможных максимумов не показывает вероятность победы.</small></details>
+<details class="panel"><summary>Как изменились цены с v0.6</summary><div id="diff"></div></details><article><b>Проверка союзников</b><p>Общий эффект карточки может работать на свою фракцию. Родные правила команды остаются у её бойцов. Выбери тестовый состав или собери свой.</p><div id="presets"></div><small>Кнопка заменит состав. У всех пяти по 1000 OP. Шаг 5 OP.</small><div id="carePanel"></div><div id="active"></div></article>
+<details class="panel"><summary>18 взаимодействий по 9 фракциям</summary><p>Составы разрешены. Ограничения относятся к применению способностей в игре. Кнопка загружает только указанных бойцов.</p><div id="lab"></div></details>
+<details class="panel"><summary>Правила матча и смешанного режима</summary><div id="core"></div></details>
+<details class="panel"><summary>Как получены цены и что не проверено</summary><div id="method"></div></details>
+<details class="panel"><summary>Сводка по 50 командам</summary><div id="all"></div></details>
+<h2 id="builder">Конструктор</h2><button onclick="example()">Тау · 1000 OP / 6 APts</button> <button onclick="clearCart()">Сбросить</button>
+<p class="dim">Пометки в карточках получены поиском по формулировкам. Это подсказки для разбора, не автоматический допуск целей. Добавь бойцов и открой «Состав», чтобы выбрать оружие для каждой модели. По умолчанию выбран минимум APts. Проверка сочетаний, оружейных квот и парных выборов остаётся за игроком. Состав хранится до закрытия страницы.</p>
+<select id="fac" aria-label="Фракция"></select><select id="team" aria-label="Команда"></select>
+<input type="search" id="search" placeholder="Поиск по всем карточкам и оружию">
+<main></main>
+<footer><div><div class="grow"><div id="total"></div><small id="status"></small></div><button onclick="toggle()">Состав ↕</button></div><div id="cart"></div></footer>
+<script id="data" type="application/json">@@DATA@@</script><script>
+const D=JSON.parse(document.querySelector('#data').textContent),A=D.teams,$=id=>document.getElementById(id),fac=$('fac'),tm=$('team'),find=$('search'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let basket={},gear={},expanded=false, saved=new Set(),careIndex=''
+for(let k of ['core','method'])$(k).innerHTML=D[k].map(p=>{let [a,b]=p.split('|');return '<p><b>'+a+'</b><br>'+b+'</p>'}).join('')
+$('core').innerHTML+='<p><b>Универсальная экипировка</b><br>'+D.universal.join(' · ')+'</p>'+D.sources.map((v,i)=>'<a target="_blank" href="'+v+'">'+['Core Rules','Approved Ops 2026','Universal Equipment'][i]+'</a>').join(' / ')
+$('all').innerHTML='<p>77 302 варианта по числу карточек. Рядом с диапазоном указано число вариантов.</p>'+A.map((z,i)=>'<div><button onclick="go('+i+')">'+esc(z.team)+'</button> '+z.lo+'–'+z.hi+' · '+z.count+'</div>').join('')
+fac.innerHTML=[...new Set(A.map(z=>z.faction))].sort().map(f=>'<option>'+f+'</option>').join('')
+function go(i){fac.value=A[i].faction;tm.innerHTML=A.map((z,k)=>z.faction===fac.value?'<option value="'+k+'">'+esc(z.team)+'</option>':'').join('');tm.value=i;find.value='';$('all').parentElement.open=false;draw()}
+fac.onchange=()=>go(A.findIndex(z=>z.faction===fac.value));tm.onchange=()=>go(+tm.value);find.oninput=draw
+function demo(g,p=-1){
+ basket={};gear={};saved.clear();careIndex='';let list=g.split(' ')
+ for(let k of list)basket[k.replace('.',':')]=1
+ if(p===3)gear['34:8:0']=1
+ expanded=false;go(+list[0].split('.')[0]);$('lab').parentElement.open=false;$('presets').scrollIntoView?.({block:'center'})
+}
+function card(c,b=false){
+ let [risk,keys,title,body,fix]=c
+ let tags=keys.map(k=>{let [i,j]=k.split('.'),z=A[i];return '<a target="_blank" href="'+z.url+'">'+esc(z.units[j].name)+'</a>'})
+ return '<details class="panel"><summary>'+risk+' · '+esc(title)+'</summary><p>'+tags.join(' + ')+'</p><p>'+esc(body)+'</p><p><em>'+esc(fix)+'</em></p>'+(b?'<button onclick="demo(this.dataset.g)" data-g="'+keys.join(' ')+'">Загрузить связку</button>':'')+'</details>'
+}
+$('presets').innerHTML=D.presets.map(([n,g],i)=>'<button style="margin:3px" onclick="demo(this.dataset.g,'+i+')" data-g="'+g+'">'+n+'</button>').join('')
+$('lab').innerHTML=D.lab.map(c=>card(c,true)).join('')
+function checkCare(src,t){
+ const rule=src.u.care
+ if(!rule||A[src.i].faction!==A[t.i].faction)return 'Другая фракция'
+ if(rule.excluded.includes(t.i+'.'+t.j))return 'Исключение на карте'
+ if(src.i!==t.i&&!D.careRules.cross[rule.kind].includes(t.u.careType))return rule.kind==='medical'?'Нужен ремонт':'Нужен медик'
+ if(saved.has(t.id))return src.id===t.id?'Спасён · самолечение по карте':'Спасён · помощь закрыта'
+ if(src.id===t.id)return 'Самолечение по карте'
+ return (rule.kind==='medical'?'Лечение':'Ремонт')+(rule.save?' и спасение':'')
+}
+function renderCare(B){
+ let models=B.flatMap(b=>Array.from({length:b.n},(_,l)=>({...b,id:b.k+':'+l,label:esc(b.u.name)+(b.n>1?' #'+(l+1):'')})))
+ let providers=models.filter(m=>m.u.care),src=providers.find(m=>m.id===careIndex)||providers[0],root=$('carePanel')
+ if(!src&&!saved.size){root.innerHTML='';return}
+ let open=root.querySelector('details')?.open??true
+ root.innerHTML='<details class="panel" '+(open?'open':'')+'><summary>Лечение и ремонт · спасено за ход '+saved.size+'</summary>'+
+ (src?'<select aria-label="Источник помощи" onchange="careIndex=this.value;renderCare(entries())">'+providers.map(m=>'<option value="'+m.id+'" '+(src.id===m.id?'selected':'')+'>'+m.label+'</option>').join('')+'</select>':'')+
+ '<p class="dim">Проверка типа цели. Дистанцию, видимость, доступность и лимиты источника проверь по карте. Отметь уже спасённого бойца независимо от источника. Галочка общая для всех медиков.</p>'+
+ models.map(m=>'<label class="row"><span class="grow">'+m.label+'<br><small>'+D.careRules.types[m.u.careType]+'</small><br><em>'+(src?checkCare(src,m):'')+'</em></span><span style="font-size:12px">Спасён</span><input style="width:22px;height:22px" type="checkbox" value="'+m.id+'" '+(saved.has(m.id)?'checked':'')+' onchange="this.checked?saved.add(this.value):saved.delete(this.value);renderCare(entries())"></label>').join('')+
+ '<button onclick="saved.clear();renderCare(entries())">Новый ход · снять отметки</button><p class="dim">Замена состава или закрытие страницы сбрасывает отметки.</p></details>'
+}
+
+let changes=A.flatMap((z,i)=>z.units.filter(u=>u.max&&u.points!==u.old).map(u=>({i,u,delta:u.points-u.old}))).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))
+$('diff').innerHTML='<p>Изменено цен — '+changes.length+'.</p>'+changes.map(({i,u,delta})=>'<p><button onclick="this.closest(&quot;details&quot;).open=false;go('+i+')">'+esc(u.name)+'</button> '+u.old+' → '+u.points+'<br><small>'+esc(u.reason)+'</small></p>').join('')
+function entries(){return Object.keys(basket).map(k=>{let [i,j]=k.split(':').map(Number);return {k,i,j,u:A[i].units[j],n:basket[k]}})}
+function change(i,j,d){let k=i+':'+j,u=A[i].units[j],n=(basket[k]||0)+d;if(n<0||n>u.max)return;if(d<0){delete gear[k+':'+n];saved.delete(k+':'+n)}if(n)basket[k]=n;else delete basket[k];update()}
+function clearCart(){basket={};gear={};saved.clear();careIndex='';expanded=false;update()}
+function load(i,k){basket={};gear={};saved.clear();careIndex='';A[i][k].forEach((n,j)=>{if(n)basket[i+':'+j]=n});go(i);expanded=true;update()}
+function example(){basket={};gear={};saved.clear();careIndex='';for(let k of ['49:0','49:1','49:3','14:2','34:2','34:4','34:5','14:6','14:10'])basket[k]=1;gear={"49:0:0":1,"49:3:0":1};go(49);expanded=true;update()}
+function removeOne(i,j,l){let k=i+':'+j;for(let a=l;a<basket[k]-1;a++){if(saved.has(k+':'+(a+1)))saved.add(k+':'+a);else saved.delete(k+':'+a)}for(let a=l;a<basket[k]-1;a++)gear[k+':'+a]=gear[k+':'+(a+1)]||0;change(i,j,-1)}
+function toggle(){expanded=!expanded;update()}
+function update(){
+ let B=entries(),sum=0,n=0,ap=0,L=0,T=new Set(),F=new Set()
+ for(let {i,j,u,n:q} of B){sum+=q*u.points;n+=q;ap+=q*u.stats[0];T.add(i);F.add(A[i].faction);if(u.leader&&!(i===4&&j===0&&B.some(e=>e.i===4&&e.j>=12)))L+=q}
+ let arm=0,rows=[]
+ for(let {k,i,j,u,n} of B)for(let l=0;l<n;l++){
+ let id=k+':'+l,chosen=gear[id]||0,options=u.armoury
+ arm+=options[chosen][1]
+ let select=options.length===1?'<small>'+esc(options[0][0])+' · '+options[0][1]+' APts</small>':'<select aria-label="Вооружение" data-id="'+id+'" onchange="gear[this.dataset.id]=+this.value;update()">'+options.map(([name,c],m)=>'<option value="'+m+'" '+(m===chosen?'selected':'')+'>'+esc(name)+' · '+c+' APts</option>').join('')+'</select>'
+ rows.push('<div class="row"><div class="grow">'+esc(u.name)+(n>1?' #'+(l+1):'')+'<br>'+select+'</div>'+u.points+'<button onclick="removeOne('+i+','+j+','+l+')">−</button></div>')
+ }
+ let errors=[arm>6?'Больше 6 APts':null,T.size===1?'Эталон · нужна вторая команда':null,sum>1000?'Перебор':null,L>1?'Лидеры > 1':null,F.size>1?'Разные фракции':null,T.size>3?'Команд > 3':null].filter(Boolean)
+ $('total').textContent=sum+'/1000 OP · '+arm+'/6 APts'
+ $('status').textContent=n+' мод. · '+ap+' APL · '+(errors.join(' • ')||('ещё '+(1000-sum)+' OP · '+(n?3+T.size:0)+' экип.'))
+ $('status').className=errors.length?'warn':''
+ renderCare(B)
+ let matches=D.lab.filter(c=>c[1].every(k=>basket[k.replace('.',':')]))
+ $('active').innerHTML=matches.length?'<p><b>В составе · '+matches.length+'</b></p>'+matches.map(c=>card(c)).join(''):B.length?'<small>Совпадений с 18 примерами нет. Остальные сочетания требуют проверки.</small>':''
+ let pos=$('cart').scrollTop;$('cart').innerHTML=expanded?rows.join(''):'';$('cart').scrollTop=pos
+ document.querySelectorAll('[data-k]').forEach(x=>{let k=x.dataset.k,q=basket[k]||0;x.textContent=q;x.previousElementSibling.disabled=q===0;x.nextElementSibling.disabled=q>=+x.dataset.max})
+}
+function draw(){
+ let h='',q=find.value.toLowerCase().trim()
+ A.forEach((z,i)=>{
+ if(!q&&i!==+tm.value)return
+ let rows=z.units.map((u,j)=>{
+ if(q&&!JSON.stringify([z.team,u.name,u.traits,u.weapons]).toLowerCase().includes(q))return ''
+ let [a,m,s,w]=u.stats
+ return '<div class="row"><details><summary>'+esc(u.name)+(u.leader?' <em>★</em>':'')+'</summary><small>'+esc(u.keywords)+'<br><em>'+esc(D.careRules.types[u.careType])+(u.care?(u.care.kind==='medical'?' · медицина':' · ремонт')+(u.care.save?' и спасение':''):'')+'</em>'+(u.allyCandidate?'<br><em>Возможна поддержка союзников · '+esc(u.allyCandidate.join(' · '))+'</em>':'')+(u.review?'<br>Проверить отдельно · '+esc(u.review.join(' · ')):'')+(u.name==='XV26 Lodestar'?'<br>Electrochaff Launcher · 6/10':'')+(u.limitedBonus?'<br><em>Limited · +0,04 к индексу · 0 APts за профиль</em>':'')+(u.points?'<br><b>'+esc(u.reason)+'</b><br>Поправка до нормировки '+(u.adjustOP>0?'+':'')+u.adjustOP+' OP':'')+'<br>Индекс '+u.score+' · полезность '+u.utility+'/4 · было '+(u.old||'—')+' OP · мест '+u.slot+' · макс. '+u.max+'<br>'+esc(u.traits.join(' · '))+'</small>'+u.weapons.map(([r,n,a,h,d,t])=>'<p><em>'+esc(n)+'</em><br>'+[r?'ББ':'Стр.',a,h,d,esc(t)].join(' · ')+'</p>').join('')+'</details><span class="pt">'+(u.points||'—')+'</span></div><div style="display:flex;align-items:center;gap:7px;margin-bottom:9px"><small class="grow">'+a+' APL · '+m+'″ · '+s+'+ · '+w+' W<br>'+u.armoury[0][1]+(u.armoury.at(-1)[1]!==u.armoury[0][1]?'–'+u.armoury.at(-1)[1]:'')+' APts · ранее '+(u.old||'—')+' OP</small>'+(u.status?'<small>'+u.status+'</small>':'<button onclick="change('+i+','+j+',-1)">−</button><span data-k="'+i+':'+j+'" data-max="'+u.max+'"></span><button onclick="change('+i+','+j+',1)">+</button>')+'</div>'
+ }).join('')
+ if(!rows)return
+ h+='<article><div class="tag">'+z.faction+'</div><h2>'+esc(z.team)+'</h2><b>'+z.lo+'–'+z.hi+' очков</b> · медиана '+z.median+'<br><small>'+z.count+' вар. · '+z.slots+' мест · без APts · ★ LEADER</small><p><a target="_blank" href="'+z.url+'">Правила на Wahapedia ↗</a></p><details><summary>Набор, правила, уловки и экипировка</summary><p>'+(z.forced.length?'Фиксированные карты в модели — '+esc(z.forced.join(', '))+'. ':'')+esc(z.note)+'</p>'+Object.entries(z.rules).map(([k,v])=>'<p><b>'+k+'</b><br>'+esc(v.join(' · '))+'</p>').join('')+'</details><p><small>Заменить состав эталоном для сравнения OP</small><br><button onclick="load('+i+',\'cheap\')">Мин. '+z.lo+'</button> <button onclick="load('+i+',\'expensive\')">Макс. '+z.hi+'</button></p>'+rows+'</article>'
+ })
+ document.querySelector('main').innerHTML=h||'Ничего не найдено';update()
+}
+function jump(id){let e=$(id);if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView?.()}
+const R=D.stress,fs7=Object.keys(R.after.results)
+$('plist').innerHTML=A.map((z,i)=>'<option value="'+i+'">'+esc(z.faction+' / '+z.team)+'</option>').join('')
+function priceTable(){
+ let z=A[+$('plist').value]
+ $('pbody').innerHTML='<table><tr><th>Боец</th><th>OP</th><th>Δ</th><th>APts</th></tr>'+z.units.map(u=>{
+ let a=u.armoury.map(o=>o[1]),d=u.points-u.old
+ return '<tr><td>'+esc(u.name)+(u.leader?' ★':'')+(u.status?'<br><small>'+esc(u.status)+'</small>':'')+'</td><td><b>'+(u.points||'—')+'</b></td><td>'+(d>0?'+'+d:d||'·')+'</td><td>'+[...new Set(a)].join('/')+'</td></tr>'}).join('')+'</table><p class="dim">Δ к v0.6 · ★ лидер · APts зависят от оружия</p>'
+}
+$('plist').onchange=priceTable; $('plist').value=49;priceTable()
+$('metric').innerHTML=R.after.metrics.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('')
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:3})
+function lineup(x,old){
+ return '<p><b>'+(old?'v0.6':'v0.7')+' · '+x.op+' OP · '+x.ap+' APts</b></p>'+x.picks.map(([i,j,o,n])=>{
+ let z=A[i],u=z.units[j]
+ return '<div class="row"><span class="grow">'+(n>1?n+' × ':'')+esc(u.name)+'<br><small>'+esc(z.team)+' · '+esc(u.armoury[o][0])+'</small></span><em>'+n*(old?u.old:u.points)+'</em></div>'}).join('')
+}
+function loadStress(t,k){
+ let p=R.after.results[fs7[t]][k].picks
+ basket={};gear={};saved.clear();careIndex=''
+ for(let [i,j,o,n]of p){let id=i+':'+j;for(let l=0;l<n;l++){let q=basket[id]||0;gear[id+':'+q]=o;basket[id]=q+1}}
+ expanded=true;go(p[0][0]);$('cart').scrollTop=0
+}
+function compare7(){
+ let k=+$('metric').value
+ $('hint').textContent=['Количество моделей, включая дронов.','Сумма базовых APL до модификаторов.','Общий запас ран.','Сумма W / средний входящий урон от 4 атак на 3+ с уроном 3/4.','Суммарный ожидаемый урон по целям с 4+ и 10 W.','Средний урон до парирования.','Стрельба по целям с 3+ и 14 W.','Стрельба по целям с 5+ и 7 W. Для Blast и Torrent взяты две цели.'][k]
+ $('comp').innerHTML='<div class="grid dim"><span>Фракция</span><span>Эталон</span><span>v0.6</span><span>v0.7</span></div>'+fs7.map((f,t)=>{
+ let a=R.before.results[f][k],b=R.after.results[f][k],z=A.filter(z=>z.faction===f).sort((a,b)=>R.after.ref[b.team][k]-R.after.ref[a.team][k])[0]
+ return '<details><summary class="grid"><span>'+esc(f)+' ›</span><span>'+fmt(R.after.ref[z.team][k])+'</span><span>'+fmt(a.value)+'</span><b>'+fmt(b.value)+'</b></summary><small>Эталон · '+esc(z.team)+'</small>'+lineup(b,false)+'<button onclick="loadStress('+t+','+k+')">Заменить состав на v0.7</button><details><summary>Прежний состав</summary>'+lineup(a,true)+'</details></details>'
+ }).join('')
+}
+$('metric').onchange=compare7;compare7()
+
+go(49)
+</script></body></html>
