@@ -1,60 +1,498 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KT Mix • очки и составы</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<title>Kill Team Mix · Конструктор отряда</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:930px;background:#10191e;color:#eef2ee;font:16px/1.48 system-ui;padding:16px 14px 120px}h1{font-size:30px;letter-spacing:-1px;margin:6px 0}h2{font-size:22px;margin:10px 0}small,.dim{font-size:13px;color:#b5c5c9}b,a,.pt{color:#ffb36e}button,select,input{font:inherit;color:inherit;background:#20313b;border:1px solid #42535d;border-radius:8px;padding:9px;min-width:0}button,summary{cursor:pointer}button:active,button:hover{background:#345260}select,input{width:100%;margin:4px 0}button:disabled{opacity:.32}article,details.panel{padding:13px;background:#17252d;border-radius:12px;margin:10px 0}summary{font-weight:600}p{margin:8px 0 15px}.row{display:flex;align-items:center;gap:7px;border-top:1px solid #34424a;padding:11px 0}.row details,.grow{flex:1;min-width:0}.row summary{overflow-wrap:anywhere}.row button{width:36px;padding:7px 0}.pt{font-weight:bold;font-size:18px}.tag{color:#7bdfc9;font-weight:600;font-size:13px;letter-spacing:1px}footer{position:fixed;bottom:0;left:0;right:0;background:#25414c;padding:10px;box-shadow:0 -4px 20px #0005}footer>div{max-width:900px;margin:auto;display:flex;align-items:center;gap:10px}#total{font-weight:bold;font-size:19px}#cart{max-height:53vh;overflow:auto}#cart:empty{display:none}.warn{color:#ffac91}#all div{padding:6px 0;border-bottom:1px solid #43515a}#all button{padding:4px;font-size:14px}em{color:#9fe0d3;font-style:normal}a{overflow-wrap:anywhere}button{touch-action:manipulation}
-.hero{background:linear-gradient(125deg,#203f43,#17252d);border-radius:16px;padding:16px;margin:16px 0}.strip,nav{display:flex;gap:6px;justify-content:space-between;font-size:14px}.strip{padding:9px 0 16px}.strip b{font-size:21px;display:block}nav button{flex:auto;padding:10px 4px}nav button:last-child{background:#87e2cc;color:#102729;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 3px;text-align:right}td:first-child,th:first-child{text-align:left}tr,.grid{border-bottom:1px solid #354953}.grid{display:grid;grid-template-columns:1.55fr repeat(3,1fr);padding:12px 0;font-size:clamp(12px,3.55vw,16px);text-align:right;font-variant-numeric:tabular-nums}.grid span:first-child{text-align:left}.grid::-webkit-details-marker{display:none}#comp details{margin-bottom:5px}#comp{margin-bottom:15px}.row,td,button,summary{overflow-wrap:anywhere}#cart{display:block}#cart:empty{display:none}#builder,details{scroll-margin:10px}@media(max-width:420px){#total{font-size:15px}body{padding:12px 10px 145px}footer{padding:8px}#cart{max-height:46vh}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101011;--panel:#1b1b1d;--field:#242426;--line:#39393c;--dim:#b1b1b7;--ink:#faf9f7;--orange:#ff661e;--soft:#ff884f;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.wrap{width:min(1200px,94%);margin:auto}
+main{padding-bottom:48px}
+header{background:#090909;border-bottom:1px solid #333}
+.mast,nav,.brand,.heading,.pageTitle,.between,.row,.stepper,.stats,.actions button,.primary,.steps button,.role,.tools{display:flex;align-items:center}
+.mast,.between{justify-content:space-between}
+.brand{gap:10px;white-space:nowrap}
+.brand svg{width:43px;height:43px;color:var(--orange)}
+.brand strong{font:bold italic 25px/1 Arial,sans-serif;letter-spacing:-1.5px;-webkit-text-stroke:1px}
+.brand small{border-left:1px solid #48484a;margin-left:6px;padding-left:16px}
+i,b,em,a{color:var(--soft);font-style:normal}
+.brand i,.heading>.icon,.steps span{color:var(--orange)}
+.icon{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+button,select,input{font:inherit;color:inherit;background:var(--field);border:1px solid #49494e;border-radius:6px;padding:9px 13px;min-height:44px;min-width:0}
+button,summary,select,input[type=checkbox]{cursor:pointer;touch-action:manipulation}
+button{font-size:14px;font-weight:650}
+button:disabled{opacity:.43;cursor:default}
+:focus-visible{outline:2px solid var(--soft);outline-offset:2px}
+nav button,.quiet{background:none;border:0;display:flex;justify-content:center;align-items:center;gap:9px;color:var(--dim)}
+nav button{height:76px;padding-inline:18px;border-radius:0;border-bottom:3px solid transparent;padding-top:12px}
+nav [aria-current]{border-color:var(--orange);color:var(--ink)}
+nav [aria-current] svg,.quiet:hover{color:var(--orange)}
+select,input{width:100%;margin-top:6px;font-size:16px}
+input::placeholder{color:#aaaab1}
+select{white-space:nowrap;text-overflow:ellipsis}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.04em}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.25}
+h3{font-size:17px;line-height:1.35}
+.pageTitle{gap:18px;margin:32px 0 24px}
+.stripe{width:56px;height:16px;transform:skew(-30deg);background:repeating-linear-gradient(90deg,var(--orange) 0 5px,transparent 5px 10px);mask-image:linear-gradient(90deg,black,transparent)}
+p{margin:10px 0 16px}
+small,.dim,.stats,#status,.filters label{font-size:13px;color:var(--dim)}
+summary{font-weight:650;padding-block:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(350px,1fr);gap:24px}
+.catalog,.grow,details,label,#dock,.layout>*,.unit,.filters>*{min-width:0}
+.steps{display:flex;border-bottom:1px solid var(--line);gap:24px;margin-bottom:20px}
+.steps button{border:0;background:none;border-radius:0;padding:0 4px 14px;border-bottom:3px solid transparent;gap:10px;color:var(--dim);font-size:17px;font-weight:700;margin-bottom:-1px}
+.steps span,#count,.badge{font:700 13px var(--mono);border-radius:4px;background:#333336;color:#ccc;padding:4px 6px}
+.steps [aria-pressed=true]{color:white;border-color:var(--orange)}
+.steps [aria-pressed=true] span,.primary,.stepper button:last-child,#openRoster{background:var(--orange);border-color:var(--orange);color:#120d0a}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+.filters label{font-weight:600}
+.filters select,.filters input{color:var(--ink);font-weight:450;background:#1c1c1e}
+.search{grid-column:1/-1;position:relative}
+.search input{margin:0;padding-left:44px}
+.search svg{position:absolute;left:14px;top:13px}
+.team{margin:22px 0 16px}
+.team>.between{margin-bottom:12px;gap:10px}
+.tag{color:var(--soft);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.team .quiet{flex:none;padding:6px}
+.panel,.unit,#roster,.group{border:1px solid var(--line);background:var(--panel);border-radius:10px}
+.panel,.group{padding:18px;margin-bottom:14px}
+details.panel{padding-block:8px}
+details.panel[open]{padding-bottom:16px}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 14px;gap:0 12px;margin-top:8px;border-radius:8px}
+.unit.picked{border-color:#99512d;box-shadow:inset 3px 0 var(--orange)}
+.unit summary{display:flex;align-items:center;gap:12px;list-style:none;padding:4px 0;min-height:52px}
+.unit summary::-webkit-details-marker,.grid::-webkit-details-marker{display:none}
+.role{width:38px;height:38px;flex:none;justify-content:center;border:1px solid #444448;background:#28282b;border-radius:6px;color:#c7c7cc}
+.leader{color:var(--soft);border-color:#734226;background:#36251d}
+.stats{gap:6px 13px;flex-wrap:wrap;font-weight:450;font-variant-numeric:tabular-nums;margin-top:4px}
+.stats strong{font-weight:650;color:#e4e3e0}
+.chevron{color:#999;width:16px;height:16px;vertical-align:middle}
+.unit details[open] .chevron{transform:rotate(180deg)}
+.unit details[open]+.tools{align-self:start;margin-top:6px;grid-row:1;grid-column:2}
+.unit details[open]{grid-column:1/-1;grid-row:1/3}
+.unit details[open] summary{margin-right:212px}
+.unitInfo{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}
+.tools{gap:18px;justify-self:end}
+.price{font:bold 18px var(--mono);white-space:nowrap}
+.price small{color:var(--soft);font-size:12px}
+.stepper{font:700 16px var(--mono);text-align:center}
+.stepper span{min-width:32px}
+.stepper button{width:40px;min-height:40px;font:500 23px/1 system-ui;padding:0}
+.stepper button:disabled{background:#28282a;border-color:#48484b;color:#aaa}
+.full,.actions button{width:100%;justify-content:center;gap:8px}
+.primary{justify-content:center;gap:8px;min-height:46px}
+#roster{position:sticky;top:16px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.heading{gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.heading h2{font-size:19px}
+.heading .quiet{margin-left:auto;padding:4px;width:38px}
+.heading .quiet+.quiet{margin-left:0;font-size:25px}
+#close,.bar{display:none}
+.budget{padding:18px 20px;border-bottom:1px solid var(--line)}
+.meterGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.meterGrid strong{font:bold 23px var(--mono)}
+.meterGrid small{font:500 13px var(--mono)}
+.track{background:#414144;height:6px;margin-top:7px;border-radius:2px;overflow:hidden}
+.track div{background:var(--orange);height:100%}
+.meterGrid>div:last-child .track{mask-image:repeating-linear-gradient(90deg,black 0 calc(100% / 6 - 3px),transparent calc(100% / 6 - 3px) calc(100% / 6))}
+#status{white-space:pre-line;margin-top:12px}
+.warn,#status.warn,.warn strong{color:#ff9966}
+#cart{overflow:auto;overscroll-behavior:contain;padding:0 18px}
+.actions{padding:14px 18px;border-top:1px solid var(--line)}
+.empty{text-align:center;padding:32px 8px}
+.empty p{max-width:30ch;margin:8px auto;color:var(--dim);font-size:14px}
+.reticle{display:block;width:148px;max-width:100%;height:112px;margin:0 auto 14px;color:#87878b}
+.row{gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.row:first-child{border:0}
+.grow,.row details{flex:1}
+.row button{min-width:40px;padding:4px;font-size:22px}
+.row select{font-size:14px}
+.row small{display:block}
+.cartHead{padding-top:12px;font-size:13px;color:var(--soft);font-weight:650}
+#choices .between,.group .between{gap:8px;margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+.choice{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:650;border:1px solid #48484c;border-radius:6px;background:var(--field);padding:12px;cursor:pointer}
+.choice input{margin:0;width:20px;height:20px;min-height:0;flex:none;accent-color:var(--orange)}
+.choice:has(:checked){border-color:var(--orange);background:#38251a}
+.choice:has(:disabled){opacity:.55;cursor:default}
+#preview,#about{max-width:900px;margin:auto}
+#preview .meterGrid{max-width:460px}
+#preview h3,.group h3{margin:12px 0 8px}
+#preview .row{flex-wrap:wrap}
+#preview .row .grow{flex-basis:60%}
+#preview .between{flex-wrap:wrap}
+#about li{margin-bottom:8px}
+#about ol{padding-left:22px}
+#all div{padding:6px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 3px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr,.grid{border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1.55fr repeat(3,1fr);padding:12px 0;font-size:clamp(12px,3.55vw,16px);text-align:right;font-variant-numeric:tabular-nums}
+.grid span:first-child{text-align:left}
+#comp{margin-bottom:15px}
+@media(hover:hover){
+ button:enabled:hover{filter:brightness(1.2);border-color:var(--soft)}
+ .unit:hover{background:#212123}
+ summary:hover,nav button:enabled:hover{color:var(--soft)}
+}
+@media(max-width:1050px){
+ .brand small{display:none}
+ .layout{gap:16px}
+ .unit{padding-inline:10px;gap:0 6px}
+ .role{display:none}
+ .stats{gap:3px 8px}
+ .tools{gap:10px}
+}
+@media(max-width:900px){
+ .layout{display:block}
+ #dock{display:none}
+ .bar{display:block;position:fixed;bottom:0;left:0;right:0;background:#101011f7;border-top:1px solid var(--line);padding:10px 3% calc(10px + env(safe-area-inset-bottom));z-index:2}
+ #builder{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+ #openRoster{display:flex;align-items:center;width:100%;text-align:left;gap:10px;padding:9px 14px}
+ #brief{flex:1;font-size:13px;line-height:1.35}
+ #brief small{display:block;color:#271608;font-weight:550;font-size:12px}
+ #close{display:block}
+ .stepper button{min-height:44px;width:44px}
+ nav button{padding-inline:10px}
+ html{scroll-padding-bottom:96px}
+}
+dialog{padding:0;border:0;border-radius:14px 14px 0 0;width:min(100%,640px);max-width:100%;max-height:100%;margin:auto auto 0;background:var(--panel)}
+dialog::backdrop{background:#000b}
+body:has(dialog[open]){overflow:hidden}
+dialog #roster{position:static;height:88vh;height:88dvh;max-height:100%;border:0;padding-bottom:env(safe-area-inset-bottom)}
+dialog #cart{flex:1}
+dialog #close{display:block}
+@media(max-width:700px){
+ .mast{flex-direction:column}
+ .brand{align-self:flex-start;height:56px;gap:7px}
+ .brand small{display:block;font-size:11px;padding-left:8px}
+ .brand strong{font-size:21px}
+ .brand svg{width:34px;height:34px}
+ nav{width:100%}
+ nav button{flex:auto;font-size:13px;padding:6px 2px;height:46px}
+ nav svg,.stripe{display:none}
+ .pageTitle{margin:21px 0 18px}
+ .steps{gap:16px;margin-bottom:14px}
+ .steps button{font-size:15px;gap:7px;padding:0 3px 9px;min-height:41px}
+ .filters{gap:10px}
+ .filters select{padding-inline:7px}
+ .search input{font-size:15px;padding-right:4px}
+ .team{margin-top:18px}
+ h2{font-size:18px}
+ .heading,.budget,.actions{padding:10px 12px}
+ .heading .quiet,.row button{width:44px;flex:none}
+ .row select{font-size:16px}
+ .heading{gap:6px}
+ #cart{padding:0 12px}
+ .panel,.group{padding:13px}
+ .choices{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .unit{display:block;padding:8px 12px}
+ .unit summary{min-height:46px;gap:9px}
+ .unit details[open] summary{margin-right:0}
+ .role{display:flex;width:32px;height:32px}
+ .tools{justify-content:space-between;width:100%;margin-top:6px}
+ .stats{font-size:12px;gap:3px 9px}
+ .stepper span{min-width:38px}
+ .price{font-size:17px}
+}
+@media(max-width:400px){
+ .brand small{font-size:10px;margin-left:2px}
+ .filters{grid-template-columns:minmax(0,1fr)}
+ .search input{font-size:14px}
+ .heading h2{font-size:17px}
+ .meterGrid{gap:10px}
+ .steps{gap:8px}
+ .heading .quiet{width:44px}
+}
+@media(max-height:570px){
+ #roster{overflow:auto;display:block}
+ #cart{overflow:visible}
+ #dock #roster{position:static;max-height:none}
+}
 </style>
-<body><div class="tag">KILL TEAM  /  3-Я РЕДАКЦИЯ  •  0.7</div><h1>Смешанные отряды</h1>
-<div class="dim">20 декабря 2026 · Неофициальная модель · 9 фракций · 50 команд · 469 карточек</div>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="skull" viewBox="0 0 48 48">
+  <path fill="currentColor" fill-rule="evenodd" d="M4 12 24 1l20 11v23L24 47 4 35zm4 2v19l16 9.5L40 33V14L24 5zM13 17l6-6h10l6 6v10l-5 2v5l-3 2v-5h-2v6h-2v-6h-2v5l-3-2v-5l-5-2zm3 3 1 5h4l2-2zm16 0-7 3 2 2h4zm-8 5-2 4h4z"/>
+ </symbol>
+ <symbol id="squad" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 4a4 4 0 0 1 0 8m2 2q4 .5 4 5v1"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+ <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
+ <symbol id="ranks" viewBox="0 0 24 24"><path d="m3 19 9-6 9 6M3 12l9-6 9 6"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol>
+</svg>
+<header>
+ <div class="wrap mast">
+  <div class="brand"><svg aria-hidden="true"><use href="#skull"/></svg><strong>KILL TEAM <i>MIX</i></strong><small>3-я редакция · v0.7</small></div>
+  <nav aria-label="Разделы">
+   <button data-page="builder" aria-current="page"><svg class="icon"><use href="#target"/></svg>Конструктор</button>
+   <button data-page="preview"><svg class="icon"><use href="#eye"/></svg>Предпросмотр</button>
+   <button data-page="about"><svg class="icon"><use href="#book"/></svg>О проекте</button>
+  </nav>
+ </div>
+</header>
 <noscript>Для работы конструктора откройте распакованный index.html в браузере с JavaScript.</noscript>
-<section class="hero">
-<div class="tag">ИДЕЯ РЕЖИМА</div>
-<p>Собери свой отряд внутри одной фракции. Например, к стелс-костюмам XV26 можно добавить медика следопытов и веспидов. Штатные составы служат ориентиром для цен.</p>
-<div class="strip"><span><b>1 000</b> OP</span><span><b>6</b> APts</span><span><b>2–3</b> команды</span></div>
-<details><summary>Как собрать отряд</summary>
-<p>Выбери до одного лидера из штатных LEADER. Соблюдай лимиты копий и условия выбора бойцов. Цена карточки фиксирована с шагом 5 OP. Остаток бюджета сгорает.</p>
-<p>Сложи APts отдельных оружий. Для каждого возьми самый дорогой профиль без Limited. Piercing Crits 1 стоит 1, Piercing 1 и Piercing Crits 2 стоят 2, Piercing 2 стоит 3. Limited учтён в цене бойца.</p>
-<p>Из представленных команд возьми до 4 стратегических и 4 тактических уловок. Экипировка — до 5 предметов для двух команд или 6 для трёх. Универсальных среди них максимум 4.</p>
-<p>Правила команды действуют на своих. Общая поддержка с карточек распространяется на фракцию. Самоэффекты, конкретные адресаты и запреты сохраняются. Медицину и ремонт проверяй раздельно.</p>
-<small>Счётчик проверяет основные лимиты. Проверь вручную условия совместного выбора оружия и бойцов, уловки и экипировку.</small></details>
-</section>
-<nav><button onclick="jump('prices')">Цены</button><button onclick="jump('stress')">Стресс-тест</button><button onclick="jump('builder')">Собрать</button></nav>
-<details class="panel" id="prices"><summary>Цены оперативников</summary><select id="plist" aria-label="Команда для прайса"></select><div id="pbody"></div><button onclick="go(+$('plist').value);jump('builder')">К карточкам команды ↓</button></details>
+<main class="wrap">
+ <section id="builder">
+  <div class="pageTitle"><h1>Конструктор отряда</h1><span class="stripe"></span></div>
+  <div class="layout">
+   <div class="catalog">
+    <div class="steps">
+     <button id="unitsStep" aria-pressed="true" onclick="step(false)"><span>01</span>Оперативники</button>
+     <button id="ployStep" aria-pressed="false" onclick="step(true)" disabled><span>02</span>Уловки</button>
+    </div>
+    <div id="operatives">
+     <div class="filters">
+      <label>Фракция<select id="fac"></select></label>
+      <label>Команда<select id="team"></select></label>
+      <label class="search"><svg class="icon"><use href="#searchIcon"/></svg><input type="search" id="search" aria-label="Поиск по всем командам, оперативникам и оружию" placeholder="Поиск по всем бойцам и оружию"></label>
+     </div>
+     <div id="catalog"></div>
+     <button class="primary full" id="next" onclick="step(true)" disabled>Выбрать уловки <svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="ploys" hidden>
+     <p>Выбери до четырёх уловок каждого типа на весь отряд. Если убрать последнего бойца команды, её уловки тоже исчезнут.</p>
+     <div id="choices"></div>
+     <button class="primary full" onclick="page('preview')">Предпросмотр отряда <svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+   <div id="dock">
+    <aside id="roster" aria-labelledby="rosterTitle">
+     <div class="heading"><svg class="icon"><use href="#squad"/></svg><h2 id="rosterTitle">Состав отряда</h2><span id="count"></span>
+      <button class="quiet" id="reset" onclick="clearCart()" title="Сбросить состав" aria-label="Сбросить состав"><svg class="icon"><use href="#bin"/></svg></button>
+      <button class="quiet" id="close" onclick="closeRoster()" aria-label="Закрыть состав">×</button>
+     </div>
+     <div class="budget" aria-live="polite"><span id="total" class="sr"></span><div id="meters"></div><div id="status"></div></div>
+     <div id="cart"></div>
+     <div class="actions">
+      <button id="sample" onclick="example()">Загрузить пример · Тау</button>
+      <button class="primary" id="continue" onclick="step(true)">Выбрать уловки <svg class="icon"><use href="#arrow"/></svg></button>
+      <button class="primary" id="view" onclick="page('preview')">Предпросмотр <svg class="icon"><use href="#arrow"/></svg></button>
+     </div>
+    </aside>
+   </div>
+  </div>
+  <div class="bar"><button id="openRoster" aria-haspopup="dialog" onclick="openRoster()"><svg class="icon"><use href="#squad"/></svg><span id="brief"></span><span>Состав ↑</span></button></div>
+ </section>
+ <section id="preview" hidden>
+  <div class="pageTitle"><h1>Предпросмотр отряда</h1><span class="stripe"></span></div>
+  <div id="sheet"></div>
+  <div id="carePanel"></div><div id="active"></div>
+ </section>
+ <section id="about" hidden>
+  <div class="pageTitle"><h1>О проекте</h1><span class="stripe"></span></div>
+  <article class="panel">
+   <h2>Kill Team Mix · v0.7</h2>
+   <p class="dim">Неофициальный режим для третьей редакции · 20 декабря 2026</p>
+   <p>Собери отряд из двух или трёх команд одной фракции. Например, к стелс-костюмам XV26 можно добавить медика следопытов и веспидов. В базе 9 фракций, 50 команд и 469 карточек.</p>
+   <h3>Как собрать отряд</h3>
+   <ol>
+    <li>Выбери фракцию и команду. Добавь бойцов кнопкой «+», затем переключи команду. На весь отряд доступно 1000 OP и одно место лидера. Остаток очков сгорает.</li>
+    <li>В «Составе» выбери оружие для каждой модели в пределах 6 APts. По умолчанию выбран самый дешёвый комплект.</li>
+    <li>На шаге «Уловки» выбери до 4 стратегических и 4 тактических уловок. Условия применения остаются прежними.</li>
+    <li>В предпросмотре проверь состав и взаимодействия. Подбери экипировку отдельно — до 5 предметов для двух команд или 6 для трёх, из них до 4 универсальных.</li>
+   </ol>
+   <p class="dim">Конструктор проверяет основные лимиты. Парные выборы, ограничения оружия и условия применения способностей сверяй с карточками. Пометки о поддержке основаны на поиске по тексту правил. Состав хранится до обновления или закрытия страницы.</p>
+  </article>
+  <details class="panel"><summary>Правила матча и смешанного режима</summary><div id="core"></div></details>
+  <details class="panel"><summary>Примеры отрядов</summary><p>Загрузка примера заменит текущий состав и уловки. В каждом отряде по 1000 OP.</p><div id="presets"></div></details>
+  <details class="panel"><summary>18 взаимодействий по 9 фракциям</summary><p>Ограничения относятся к применению способностей в игре. Загрузка заменит состав указанными бойцами.</p><div id="lab"></div></details>
+<details class="panel" id="prices"><summary>Цены оперативников</summary><select id="plist" aria-label="Команда для прайса"></select><div id="pbody"></div><button onclick="go(+$('plist').value)">Открыть команду в конструкторе</button></details>
 <details class="panel" id="stress"><summary>Стресс-тест · 9 фракций × 8 показателей</summary>
 <p>Для каждой строки отдельно искали максимум. Нажми на фракцию, чтобы сравнить два состава. Эталон — лучший результат одной штатной команды фракции без лимита APts.</p>
 <select id="metric" aria-label="Показатель"></select><p class="dim" id="hint"></p><div id="comp"></div>
 <small>Считаем один лучший повторяемый профиль на бойца по открытой цели. Нет перемещений, дистанций, укрытий, усилений, ответных действий и очков миссии. Учтена часть оружейных правил и ограничений набора. Один из возможных максимумов не показывает вероятность победы.</small></details>
-<details class="panel"><summary>Как изменились цены с v0.6</summary><div id="diff"></div></details><article><b>Проверка союзников</b><p>Общий эффект карточки может работать на свою фракцию. Родные правила команды остаются у её бойцов. Выбери тестовый состав или собери свой.</p><div id="presets"></div><small>Кнопка заменит состав. У всех пяти по 1000 OP. Шаг 5 OP.</small><div id="carePanel"></div><div id="active"></div></article>
-<details class="panel"><summary>18 взаимодействий по 9 фракциям</summary><p>Составы разрешены. Ограничения относятся к применению способностей в игре. Кнопка загружает только указанных бойцов.</p><div id="lab"></div></details>
-<details class="panel"><summary>Правила матча и смешанного режима</summary><div id="core"></div></details>
+<details class="panel"><summary>Как изменились цены с v0.6</summary><div id="diff"></div></details>
 <details class="panel"><summary>Как получены цены и что не проверено</summary><div id="method"></div></details>
 <details class="panel"><summary>Сводка по 50 командам</summary><div id="all"></div></details>
-<h2 id="builder">Конструктор</h2><button onclick="example()">Тау · 1000 OP / 6 APts</button> <button onclick="clearCart()">Сбросить</button>
-<p class="dim">Пометки в карточках получены поиском по формулировкам. Это подсказки для разбора, не автоматический допуск целей. Добавь бойцов и открой «Состав», чтобы выбрать оружие для каждой модели. По умолчанию выбран минимум APts. Проверка сочетаний, оружейных квот и парных выборов остаётся за игроком. Состав хранится до закрытия страницы.</p>
-<select id="fac" aria-label="Фракция"></select><select id="team" aria-label="Команда"></select>
-<input type="search" id="search" placeholder="Поиск по всем карточкам и оружию">
-<main></main>
-<footer><div><div class="grow"><div id="total"></div><small id="status"></small></div><button onclick="toggle()">Состав ↕</button></div><div id="cart"></div></footer>
+ </section>
+</main>
+<dialog id="mobile" aria-label="Состав отряда"></dialog>
+<template id="empty">
+ <div class="empty">
+  <svg class="reticle" viewBox="0 0 148 112" aria-hidden="true">
+   <defs><pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse" x="4"><path d="M14 0H0v14" stroke="#333338" fill="none"/></pattern></defs>
+   <rect width="148" height="112" fill="url(#mesh)"/>
+   <g fill="none" stroke="#68686b">
+    <circle cx="74" cy="56" r="42" stroke-dasharray="3 4"/>
+    <circle cx="74" cy="56" r="34"/>
+    <path stroke="#ff661e" stroke-width="2" d="M18 56h22m68 0h22M74 4v18m0 68v18"/>
+    <path d="M12 18v-8h8m108 0h8v8M12 94v8h8m108 0h8v-8"/>
+   </g>
+   <use href="#skull" x="48" y="30" width="52" height="52"/>
+  </svg>
+  <h3>Отряд пока пуст</h3>
+  <p>Добавь первого оперативника кнопкой «+» в списке.</p>
+ </div>
+</template>
 <script id="data" type="application/json">@@DATA@@</script><script>
-const D=JSON.parse(document.querySelector('#data').textContent),A=D.teams,$=id=>document.getElementById(id),fac=$('fac'),tm=$('team'),find=$('search'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let basket={},gear={},expanded=false, saved=new Set(),careIndex=''
-for(let k of ['core','method'])$(k).innerHTML=D[k].map(p=>{let [a,b]=p.split('|');return '<p><b>'+a+'</b><br>'+b+'</p>'}).join('')
-$('core').innerHTML+='<p><b>Универсальная экипировка</b><br>'+D.universal.join(' · ')+'</p>'+D.sources.map((v,i)=>'<a target="_blank" href="'+v+'">'+['Core Rules','Approved Ops 2026','Universal Equipment'][i]+'</a>').join(' / ')
+const D=JSON.parse(document.querySelector('#data').textContent),A=D.teams,$=id=>document.getElementById(id),fac=$('fac'),tm=$('team'),find=$('search'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const ployTypes=[
+ {name:'Стратегические',key:'Strategy Ploys',selected:new Set()},
+ {name:'Тактические',key:'Firefight Ploys',selected:new Set()}
+]
+const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>'
+function link(url,label){
+ if(!url.startsWith('https://'))return esc(label)
+ return '<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+'</a>'
+}
+const source=i=>link(A[i].url,'Правила ↗')
+let basket={},gear={},saved=new Set(),careIndex=''
+function openRoster(){
+ const dialog=$('mobile')
+ dialog.append($('roster'))
+ dialog.showModal()
+ $('close').focus({preventScroll:true})
+}
+function closeRoster(){
+ const dialog=$('mobile')
+ if(dialog.open)dialog.close()
+ $('dock').append($('roster'))
+}
+$('mobile').onclose=()=>{if(!$('mobile').open)$('dock').append($('roster'))}
+if(window.matchMedia)window.matchMedia('(min-width:901px)').addEventListener?.('change',e=>{if(e.matches)closeRoster()})
+
+const tabs=document.querySelectorAll('nav button')
+for(const tab of tabs)tab.onclick=()=>page(tab.dataset.page)
+function page(id){
+ closeRoster()
+ for(const tab of tabs){
+  const active=id===tab.dataset.page
+  $(tab.dataset.page).hidden=!active
+  if(active)tab.setAttribute('aria-current','page')
+  else tab.removeAttribute('aria-current')
+ }
+ if(id==='preview')update()
+ document.documentElement.scrollTop=0
+}
+function setStep(choosing){
+ $('operatives').hidden=choosing
+ $('ploys').hidden=!choosing
+ $('unitsStep').setAttribute('aria-pressed',String(!choosing))
+ $('ployStep').setAttribute('aria-pressed',String(choosing))
+ $('continue').hidden=choosing||!entries().length
+ $('view').hidden=!choosing
+}
+function step(choosing){
+ if(choosing&&!entries().length)return
+ page('builder')
+ setStep(choosing)
+ if(choosing)renderChoices(new Set(entries().map(b=>b.i)))
+ else $('choices').replaceChildren()
+}
+function resetRoster(){
+ basket={}
+ gear={}
+ saved.clear()
+ careIndex=''
+ for(const type of ployTypes)type.selected.clear()
+ $('cart').scrollTop=0
+ setStep(false)
+}
+function ployName(type,id){
+ const [i,j]=id.split(':')
+ return A[i].rules[type.key][j]
+}
+function syncChoices(teams){
+ for(const {selected} of ployTypes){
+  for(const id of selected)if(!teams.has(+id.split(':')[0]))selected.delete(id)
+ }
+ if(!teams.size)setStep(false)
+ if($('ploys').hidden)$('choices').replaceChildren()
+ $('ployStep').disabled=$('next').disabled=$('reset').disabled=!teams.size
+ $('sample').hidden=!!teams.size
+ $('continue').hidden=!teams.size||!$('ploys').hidden
+ if(!$('ploys').hidden)renderChoices(teams)
+}
+function renderChoices(teams){
+ $('choices').innerHTML=ployTypes.map(({name,key,selected},type)=>
+  '<section class="group"><div class="between"><h2>'+name+'</h2><span class="badge" aria-live="polite" id="limit'+type+'">'+selected.size+' / 4</span></div>'+
+  [...teams].map(i=>'<div class="between"><h3>'+esc(A[i].team)+'</h3><small>'+source(i)+'</small></div><div class="choices">'+
+   A[i].rules[key].map((name,j)=>{
+    const id=i+':'+j
+    return '<label class="choice"><input type="checkbox" data-type="'+type+'" value="'+id+'" '+
+      (selected.has(id)?'checked':selected.size>=4?'disabled':'')+'>'+esc(name)+'</label>'
+   }).join('')+'</div>').join('')+'</section>'
+ ).join('')
+}
+$('choices').onchange=event=>{
+ const input=event.target
+ const type=+input.dataset.type,{selected}=ployTypes[type]
+ if(!input.checked)selected.delete(input.value)
+ else if(selected.size<4)selected.add(input.value)
+ else input.checked=false
+ $('limit'+type).textContent=selected.size+' / 4'
+ for(const box of $('choices').querySelectorAll('input[data-type="'+type+'"]'))box.disabled=!box.checked&&selected.size>=4
+ updateSummary()
+}
+function updateSummary(){
+ const count=entries().reduce((n,b)=>n+b.n,0)
+ const total=ployTypes.reduce((n,p)=>n+p.selected.size,0)
+ $('brief').innerHTML='Бойцов · '+count+(total?' &nbsp; Уловок · '+total:'')+
+  ($('status').className?' &nbsp; ⚠':'')+'<small>'+$('total').textContent+'</small>'
+ $('count').textContent=count
+}
+function selectedPloys(){
+ return ployTypes.map(type=>'<h3>'+type.name+' · '+type.selected.size+'/4</h3>'+
+  ([...type.selected].map(id=>'<div class="row"><span class="grow">'+esc(ployName(type,id))+
+  '<small>'+esc(A[id.split(':')[0]].team)+'</small></span></div>').join('')||'<small>Не выбраны</small>')).join('')
+}
+function preview(B,teams){
+ const edit='<button onclick="step(false)">К оперативникам</button>'
+ if(!B.length){
+  $('sheet').innerHTML='<div class="empty panel"><h2>Отряд пока пуст</h2><p>Добавь оперативников в конструкторе, чтобы увидеть состав и уловки.</p>'+edit+'</div>'
+  return
+ }
+ $('sheet').innerHTML='<article class="panel"><div class="between"><h2>'+esc([...new Set(B.map(b=>A[b.i].faction))].join(' / '))+
+  '</h2>'+edit+'</div><p>'+$('total').textContent+'</p><div class="'+$('status').className+'">'+esc($('status').textContent)+'</div></article>'+
+  [...teams].map(i=>'<article class="panel"><div class="between"><h2>'+esc(A[i].team)+'</h2><small>'+source(i)+'</small></div>'+
+   B.filter(b=>b.i===i).map(({u,k,n})=>Array.from({length:n},(_,l)=>{
+    const [weapon,apts]=u.armoury[gear[k+':'+l]||0]
+    return '<div class="row"><div class="grow"><strong>'+esc(u.name)+(n>1?' #'+(l+1):'')+'</strong>'+
+     stats(u)+'<small>'+esc(weapon)+' · '+apts+' APts</small></div><b>'+u.points+' OP</b></div>'
+   }).join('')).join('')+'</article>').join('')+
+  '<article class="panel"><div class="between"><h2>Уловки</h2><button onclick="step(true)">Изменить уловки</button></div>'+
+  selectedPloys()+'</article><p class="dim">Проверь по правилам команд парные выборы, ограничения оружия и условия применения уловок. Экипировку подбери отдельно.</p>'
+}
+function stats(u,armoury=false){
+ const [a,m,s,w]=u.stats
+ const min=u.armoury[0][1],max=u.armoury.at(-1)[1]
+ const cost=armoury?'<span><strong>'+min+(max===min?'':'–'+max)+'</strong> APts</span>':''
+ return '<span class="stats"><span><strong>'+a+'</strong> APL</span><span><strong>'+m+'″</strong> ход</span><span><strong>'+s+'+</strong> SV</span><span><strong>'+w+'</strong> W</span>'+cost+'</span>'
+}
+for(let k of ['core','method'])$(k).innerHTML=D[k].map(p=>{let [a,b]=p.split('|');return '<p><b>'+esc(a)+'</b><br>'+esc(b)+'</p>'}).join('')
+$('core').innerHTML+='<p><b>Универсальная экипировка</b><br>'+esc(D.universal.join(' · '))+'</p>'+D.sources.map((v,i)=>link(v,['Core Rules','Approved Ops 2026','Universal Equipment'][i])).join(' / ')
 $('all').innerHTML='<p>77 302 варианта по числу карточек. Рядом с диапазоном указано число вариантов.</p>'+A.map((z,i)=>'<div><button onclick="go('+i+')">'+esc(z.team)+'</button> '+z.lo+'–'+z.hi+' · '+z.count+'</div>').join('')
-fac.innerHTML=[...new Set(A.map(z=>z.faction))].sort().map(f=>'<option>'+f+'</option>').join('')
-function go(i){fac.value=A[i].faction;tm.innerHTML=A.map((z,k)=>z.faction===fac.value?'<option value="'+k+'">'+esc(z.team)+'</option>':'').join('');tm.value=i;find.value='';$('all').parentElement.open=false;draw()}
+fac.innerHTML=[...new Set(A.map(z=>z.faction))].sort().map(f=>'<option>'+esc(f)+'</option>').join('')
+function go(i){fac.value=A[i].faction;tm.innerHTML=A.map((z,k)=>z.faction===fac.value?'<option value="'+k+'">'+esc(z.team)+'</option>':'').join('');tm.value=i;find.value='';$('all').parentElement.open=false;draw();if($('builder').hidden)step(false)}
 fac.onchange=()=>go(A.findIndex(z=>z.faction===fac.value));tm.onchange=()=>go(+tm.value);find.oninput=draw
 function demo(g,p=-1){
- basket={};gear={};saved.clear();careIndex='';let list=g.split(' ')
+ resetRoster();let list=g.split(' ')
  for(let k of list)basket[k.replace('.',':')]=1
  if(p===3)gear['34:8:0']=1
- expanded=false;go(+list[0].split('.')[0]);$('lab').parentElement.open=false;$('presets').scrollIntoView?.({block:'center'})
+ go(+list[0].split('.')[0]);$('lab').parentElement.open=false;page('preview')
 }
 function card(c,b=false){
  let [risk,keys,title,body,fix]=c
- let tags=keys.map(k=>{let [i,j]=k.split('.'),z=A[i];return '<a target="_blank" href="'+z.url+'">'+esc(z.units[j].name)+'</a>'})
+ let tags=keys.map(k=>{let [i,j]=k.split('.'),z=A[i];return link(z.url,z.units[j].name)})
  return '<details class="panel"><summary>'+risk+' · '+esc(title)+'</summary><p>'+tags.join(' + ')+'</p><p>'+esc(body)+'</p><p><em>'+esc(fix)+'</em></p>'+(b?'<button onclick="demo(this.dataset.g)" data-g="'+keys.join(' ')+'">Загрузить связку</button>':'')+'</details>'
 }
-$('presets').innerHTML=D.presets.map(([n,g],i)=>'<button style="margin:3px" onclick="demo(this.dataset.g,'+i+')" data-g="'+g+'">'+n+'</button>').join('')
+$('presets').innerHTML=D.presets.map(([n,g],i)=>'<button style="margin:3px" onclick="demo(this.dataset.g,'+i+')" data-g="'+g+'">'+esc(n)+'</button>').join('')
 $('lab').innerHTML=D.lab.map(c=>card(c,true)).join('')
 function checkCare(src,t){
  const rule=src.u.care
@@ -81,46 +519,111 @@ let changes=A.flatMap((z,i)=>z.units.filter(u=>u.max&&u.points!==u.old).map(u=>(
 $('diff').innerHTML='<p>Изменено цен — '+changes.length+'.</p>'+changes.map(({i,u,delta})=>'<p><button onclick="this.closest(&quot;details&quot;).open=false;go('+i+')">'+esc(u.name)+'</button> '+u.old+' → '+u.points+'<br><small>'+esc(u.reason)+'</small></p>').join('')
 function entries(){return Object.keys(basket).map(k=>{let [i,j]=k.split(':').map(Number);return {k,i,j,u:A[i].units[j],n:basket[k]}})}
 function change(i,j,d){let k=i+':'+j,u=A[i].units[j],n=(basket[k]||0)+d;if(n<0||n>u.max)return;if(d<0){delete gear[k+':'+n];saved.delete(k+':'+n)}if(n)basket[k]=n;else delete basket[k];update()}
-function clearCart(){basket={};gear={};saved.clear();careIndex='';expanded=false;update()}
-function load(i,k){basket={};gear={};saved.clear();careIndex='';A[i][k].forEach((n,j)=>{if(n)basket[i+':'+j]=n});go(i);expanded=true;update()}
-function example(){basket={};gear={};saved.clear();careIndex='';for(let k of ['49:0','49:1','49:3','14:2','34:2','34:4','34:5','14:6','14:10'])basket[k]=1;gear={"49:0:0":1,"49:3:0":1};go(49);expanded=true;update()}
+function clearCart(){resetRoster();closeRoster();update()}
+function load(i,k){resetRoster();A[i][k].forEach((n,j)=>{if(n)basket[i+':'+j]=n});go(i);step(false)}
+function example(){resetRoster();for(let k of ['49:0','49:1','49:3','14:2','34:2','34:4','34:5','14:6','14:10'])basket[k]=1;gear={"49:0:0":1,"49:3:0":1};go(49);step(false)}
 function removeOne(i,j,l){let k=i+':'+j;for(let a=l;a<basket[k]-1;a++){if(saved.has(k+':'+(a+1)))saved.add(k+':'+a);else saved.delete(k+':'+a)}for(let a=l;a<basket[k]-1;a++)gear[k+':'+a]=gear[k+':'+(a+1)]||0;change(i,j,-1)}
-function toggle(){expanded=!expanded;update()}
+function meter(n,limit,unit){
+ return '<div class="'+(n>limit?'warn':'')+'"><strong>'+n+'</strong><small> / '+limit+' '+unit+'</small>'+
+  '<div class="track"><div style="width:'+Math.min(100,n/limit*100)+'%"></div></div></div>'
+}
 function update(){
- let B=entries(),sum=0,n=0,ap=0,L=0,T=new Set(),F=new Set()
- for(let {i,j,u,n:q} of B){sum+=q*u.points;n+=q;ap+=q*u.stats[0];T.add(i);F.add(A[i].faction);if(u.leader&&!(i===4&&j===0&&B.some(e=>e.i===4&&e.j>=12)))L+=q}
- let arm=0,rows=[]
- for(let {k,i,j,u,n} of B)for(let l=0;l<n;l++){
- let id=k+':'+l,chosen=gear[id]||0,options=u.armoury
- arm+=options[chosen][1]
- let select=options.length===1?'<small>'+esc(options[0][0])+' · '+options[0][1]+' APts</small>':'<select aria-label="Вооружение" data-id="'+id+'" onchange="gear[this.dataset.id]=+this.value;update()">'+options.map(([name,c],m)=>'<option value="'+m+'" '+(m===chosen?'selected':'')+'>'+esc(name)+' · '+c+' APts</option>').join('')+'</select>'
- rows.push('<div class="row"><div class="grow">'+esc(u.name)+(n>1?' #'+(l+1):'')+'<br>'+select+'</div>'+u.points+'<button onclick="removeOne('+i+','+j+','+l+')">−</button></div>')
+ const B=entries(),T=new Set(),F=new Set(),rows=[]
+ let sum=0,n=0,ap=0,L=0,arm=0
+ for(const {k,i,j,u,n:q} of B){
+  sum+=q*u.points
+  n+=q
+  ap+=q*u.stats[0]
+  T.add(i)
+  F.add(A[i].faction)
+  if(u.leader&&!(i===4&&j===0&&B.some(e=>e.i===4&&e.j>=12)))L+=q
+  for(let l=0;l<q;l++){
+   const id=k+':'+l,chosen=gear[id]||0,options=u.armoury
+   const name=esc(u.name)+(q>1?' #'+(l+1):'')
+   arm+=options[chosen][1]
+   const select=options.length===1?'<small>'+esc(options[0][0])+' · '+options[0][1]+' APts</small>':
+    '<select aria-label="Вооружение · '+name+'" data-id="'+id+'" onchange="gear[this.dataset.id]=+this.value;update()">'+
+     options.map(([name,c],m)=>'<option value="'+m+'" '+(m===chosen?'selected':'')+'>'+esc(name)+' · '+c+' APts</option>').join('')+'</select>'
+   rows.push('<div class="row"><div class="grow"><small>'+esc(A[i].team)+'</small><strong>'+name+'</strong>'+select+
+    '</div><b>'+u.points+'</b><button aria-label="Убрать '+name+'" onclick="removeOne('+i+','+j+','+l+')">−</button></div>')
+  }
  }
- let errors=[arm>6?'Больше 6 APts':null,T.size===1?'Эталон · нужна вторая команда':null,sum>1000?'Перебор':null,L>1?'Лидеры > 1':null,F.size>1?'Разные фракции':null,T.size>3?'Команд > 3':null].filter(Boolean)
+ const errors=[arm>6?'Превышение на '+(arm-6)+' APts':null,T.size===1?'Добавь вторую команду':null,
+  sum>1000?'Превышение на '+(sum-1000)+' OP':null,L>1?'Оставь одного лидера':null,
+  F.size>1?'Выбери одну фракцию':null,T.size>3?'Максимум три команды':null].filter(Boolean)
  $('total').textContent=sum+'/1000 OP · '+arm+'/6 APts'
- $('status').textContent=n+' мод. · '+ap+' APL · '+(errors.join(' • ')||('ещё '+(1000-sum)+' OP · '+(n?3+T.size:0)+' экип.'))
+ $('meters').innerHTML='<div class="meterGrid">'+meter(sum,1000,'OP')+meter(arm,6,'APts')+'</div>'
+ $('status').textContent=n?'Бойцов · '+n+'  /  '+ap+' APL  /  Команд · '+T.size+'\n'+
+  (errors.join(' • ')||'✓ Основные лимиты соблюдены · ещё '+(1000-sum)+' OP · до '+(3+T.size)+' предм. экипировки'):
+  'Одна фракция · 2–3 команды · до 1 лидера'
  $('status').className=errors.length?'warn':''
+ syncChoices(T)
+ updateSummary()
  renderCare(B)
- let matches=D.lab.filter(c=>c[1].every(k=>basket[k.replace('.',':')]))
- $('active').innerHTML=matches.length?'<p><b>В составе · '+matches.length+'</b></p>'+matches.map(c=>card(c)).join(''):B.length?'<small>Совпадений с 18 примерами нет. Остальные сочетания требуют проверки.</small>':''
- let pos=$('cart').scrollTop;$('cart').innerHTML=expanded?rows.join(''):'';$('cart').scrollTop=pos
- document.querySelectorAll('[data-k]').forEach(x=>{let k=x.dataset.k,q=basket[k]||0;x.textContent=q;x.previousElementSibling.disabled=q===0;x.nextElementSibling.disabled=q>=+x.dataset.max})
+ const matches=D.lab.filter(c=>c[1].every(k=>basket[k.replace('.',':')]))
+ $('active').innerHTML=matches.length?'<p><b>Взаимодействия в отряде · '+matches.length+'</b></p>'+matches.map(c=>card(c)).join(''):B.length?'<small>Совпадений с 18 примерами нет. Остальные сочетания требуют проверки.</small>':''
+ if(!$('preview').hidden)preview(B,T)
+ const pos=$('cart').scrollTop
+ const focus=document.activeElement?.dataset?.id
+ $('cart').innerHTML=n?rows.join(''):$('empty').innerHTML
+ if(focus)$('cart').querySelector('[data-id="'+focus+'"]')?.focus({preventScroll:true})
+ $('cart').scrollTop=pos
+ document.querySelectorAll('[data-k]').forEach(x=>{
+  const k=x.dataset.k,q=basket[k]||0
+  x.textContent=q
+  x.previousElementSibling.disabled=q===0
+  x.nextElementSibling.disabled=q>=+x.dataset.max
+  x.closest('.unit').classList.toggle('picked',q>0)
+ })
+}
+function unitRow(i,j){
+ const u=A[i].units[j],name=esc(u.name),costs=u.armoury.map(o=>o[1])
+ const role=u.leader?'ranks':u.care?'squad':'target'
+ const controls=u.status?'<small>'+esc(u.status)+'</small>':
+  '<div class="stepper"><button aria-label="Убрать '+name+'" onclick="change('+i+','+j+',-1)">−</button>'+
+   '<span data-k="'+i+':'+j+'" data-max="'+u.max+'"></span><button aria-label="Добавить '+name+'" onclick="change('+i+','+j+',1)">+</button></div>'
+ return '<div class="unit"><details><summary><span class="role '+(u.leader?'leader':'')+'">'+icon(role)+'</span>'+
+  '<span>'+name+(u.leader?' <em title="Лидер">★</em>':'')+' <svg class="icon chevron"><use href="#down"/></svg>'+stats(u,true)+'</span></summary>'+
+  '<div class="unitInfo"><small>'+esc(u.keywords)+'<br><em>'+esc(D.careRules.types[u.careType])+
+  (u.care?(u.care.kind==='medical'?' · медицина':' · ремонт')+(u.care.save?' и спасение':''):'')+'</em>'+
+  (u.allyCandidate?'<br><em>Возможна поддержка союзников · '+esc(u.allyCandidate.join(' · '))+'</em>':'')+
+  (u.review?'<br>Проверить отдельно · '+esc(u.review.join(' · ')):'')+
+  (u.name==='XV26 Lodestar'?'<br>Electrochaff Launcher · 6/10':'')+
+  (u.limitedBonus?'<br><em>Limited · +0,04 к индексу · 0 APts за профиль</em>':'')+
+  '<br>'+esc(u.traits.join(' · '))+'</small>'+
+  u.weapons.map(([r,n,a,h,d,t])=>'<p><em>'+esc(n)+'</em><br>'+[r?'ББ':'Стр.',a,h,d,esc(t)].join(' · ')+'</p>').join('')+
+  '<small>Вооружение · '+[...new Set(costs)].join('/')+' APts · макс. '+u.max+' · мест '+u.slot+
+  (u.points?'<br><b>'+esc(u.reason)+'</b><br>Поправка до нормировки '+(u.adjustOP>0?'+':'')+u.adjustOP+' OP':'')+
+  '<br>Индекс '+u.score+' · полезность '+u.utility+'/4 · было '+(u.old||'—')+' OP</small></div></details>'+
+  '<div class="tools"><span class="price">'+(u.points||'—')+' <small>OP</small></span>'+controls+'</div></div>'
 }
 function draw(){
- let h='',q=find.value.toLowerCase().trim()
+ const q=find.value.toLowerCase().trim()
+ let h=''
  A.forEach((z,i)=>{
- if(!q&&i!==+tm.value)return
- let rows=z.units.map((u,j)=>{
- if(q&&!JSON.stringify([z.team,u.name,u.traits,u.weapons]).toLowerCase().includes(q))return ''
- let [a,m,s,w]=u.stats
- return '<div class="row"><details><summary>'+esc(u.name)+(u.leader?' <em>★</em>':'')+'</summary><small>'+esc(u.keywords)+'<br><em>'+esc(D.careRules.types[u.careType])+(u.care?(u.care.kind==='medical'?' · медицина':' · ремонт')+(u.care.save?' и спасение':''):'')+'</em>'+(u.allyCandidate?'<br><em>Возможна поддержка союзников · '+esc(u.allyCandidate.join(' · '))+'</em>':'')+(u.review?'<br>Проверить отдельно · '+esc(u.review.join(' · ')):'')+(u.name==='XV26 Lodestar'?'<br>Electrochaff Launcher · 6/10':'')+(u.limitedBonus?'<br><em>Limited · +0,04 к индексу · 0 APts за профиль</em>':'')+(u.points?'<br><b>'+esc(u.reason)+'</b><br>Поправка до нормировки '+(u.adjustOP>0?'+':'')+u.adjustOP+' OP':'')+'<br>Индекс '+u.score+' · полезность '+u.utility+'/4 · было '+(u.old||'—')+' OP · мест '+u.slot+' · макс. '+u.max+'<br>'+esc(u.traits.join(' · '))+'</small>'+u.weapons.map(([r,n,a,h,d,t])=>'<p><em>'+esc(n)+'</em><br>'+[r?'ББ':'Стр.',a,h,d,esc(t)].join(' · ')+'</p>').join('')+'</details><span class="pt">'+(u.points||'—')+'</span></div><div style="display:flex;align-items:center;gap:7px;margin-bottom:9px"><small class="grow">'+a+' APL · '+m+'″ · '+s+'+ · '+w+' W<br>'+u.armoury[0][1]+(u.armoury.at(-1)[1]!==u.armoury[0][1]?'–'+u.armoury.at(-1)[1]:'')+' APts · ранее '+(u.old||'—')+' OP</small>'+(u.status?'<small>'+u.status+'</small>':'<button onclick="change('+i+','+j+',-1)">−</button><span data-k="'+i+':'+j+'" data-max="'+u.max+'"></span><button onclick="change('+i+','+j+',1)">+</button>')+'</div>'
- }).join('')
- if(!rows)return
- h+='<article><div class="tag">'+z.faction+'</div><h2>'+esc(z.team)+'</h2><b>'+z.lo+'–'+z.hi+' очков</b> · медиана '+z.median+'<br><small>'+z.count+' вар. · '+z.slots+' мест · без APts · ★ LEADER</small><p><a target="_blank" href="'+z.url+'">Правила на Wahapedia ↗</a></p><details><summary>Набор, правила, уловки и экипировка</summary><p>'+(z.forced.length?'Фиксированные карты в модели — '+esc(z.forced.join(', '))+'. ':'')+esc(z.note)+'</p>'+Object.entries(z.rules).map(([k,v])=>'<p><b>'+k+'</b><br>'+esc(v.join(' · '))+'</p>').join('')+'</details><p><small>Заменить состав эталоном для сравнения OP</small><br><button onclick="load('+i+',\'cheap\')">Мин. '+z.lo+'</button> <button onclick="load('+i+',\'expensive\')">Макс. '+z.hi+'</button></p>'+rows+'</article>'
+  if(!q&&i!==+tm.value)return
+  const rows=z.units.map((u,j)=>{
+   if(q&&!JSON.stringify([z.team,u.name,u.traits,u.weapons]).toLowerCase().includes(q))return ''
+   return unitRow(i,j)
+  }).join('')
+  if(!rows)return
+  h+='<section class="team"><div class="between"><div><div class="tag">'+esc(z.faction)+'</div><h2>'+esc(z.team)+'</h2></div>'+
+   '<button class="quiet" aria-expanded="false" aria-controls="rules'+i+'" onclick="toggleRules(this)">'+icon('book')+' Правила</button></div>'+
+   '<article hidden class="panel" id="rules'+i+'">'+source(i)+'<p>'+
+   (z.forced.length?'Фиксированные карты в модели — '+esc(z.forced.join(', '))+'. ':'')+esc(z.note)+'</p>'+
+   Object.entries(z.rules).map(([k,v])=>'<p><b>'+esc(k)+'</b><br>'+esc(v.join(' · '))+'</p>').join('')+
+   '<small>'+z.count+' вар. · '+z.slots+' мест · медиана '+z.median+' OP без APts · ★ лидер</small>'+
+   '<p>Заменить состав эталоном для сравнения OP</p><button onclick="load('+i+',\'cheap\')">Мин. '+z.lo+'</button> '+
+   '<button onclick="load('+i+',\'expensive\')">Макс. '+z.hi+'</button></article>'+rows+'</section>'
  })
- document.querySelector('main').innerHTML=h||'Ничего не найдено';update()
+ $('catalog').innerHTML=h||'<p>Ничего не найдено. Попробуй другое название.</p>'
+ update()
 }
-function jump(id){let e=$(id);if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView?.()}
+function toggleRules(button){
+ const rules=$(button.getAttribute('aria-controls'))
+ rules.hidden=!rules.hidden
+ button.setAttribute('aria-expanded',String(!rules.hidden))
+}
 const R=D.stress,fs7=Object.keys(R.after.results)
 $('plist').innerHTML=A.map((z,i)=>'<option value="'+i+'">'+esc(z.faction+' / '+z.team)+'</option>').join('')
 function priceTable(){
@@ -139,9 +642,9 @@ function lineup(x,old){
 }
 function loadStress(t,k){
  let p=R.after.results[fs7[t]][k].picks
- basket={};gear={};saved.clear();careIndex=''
+ resetRoster()
  for(let [i,j,o,n]of p){let id=i+':'+j;for(let l=0;l<n;l++){let q=basket[id]||0;gear[id+':'+q]=o;basket[id]=q+1}}
- expanded=true;go(p[0][0]);$('cart').scrollTop=0
+ go(p[0][0]);page('preview')
 }
 function compare7(){
  let k=+$('metric').value

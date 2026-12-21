@@ -1,6 +1,15 @@
-import json,csv
+import json,csv,sys
 from pathlib import Path
 def read(n):return json.loads(Path(n+'.json').read_text(encoding='utf8'))
+def write_html(raw):
+ t=Path('template.html').read_text(encoding='utf8')
+ assert t.count('@@DATA@@')==1
+ Path('../index.html').write_text(t.replace('@@DATA@@',raw.replace('<',r'\u003c')),encoding='utf8')
+
+if sys.argv[1:]==['--html-only']:
+ write_html(Path('../KT-Mix-DATA.json').read_text(encoding='utf8'))
+ sys.exit()
+
 d=read('draft')
 d['version']='0.7'
 d.pop('referenceChanges',None)
@@ -28,6 +37,4 @@ with open('../prices.csv','w',encoding='utf-8-sig',newline='') as h:
    w.writerow([z['faction'],z['team'],u['name'],u['old'],u['points'],u['points']-u['old'] if u['points'] else '',u['max'],u.get('status'),u['reason'],u['id']])
 raw=json.dumps(d,ensure_ascii=False,separators=(',',':'))
 Path('../KT-Mix-DATA.json').write_text(raw,encoding='utf8')
-t=Path('template.html').read_text(encoding='utf8')
-assert t.count('@@DATA@@')==1
-Path('../index.html').write_text(t.replace('@@DATA@@',raw.replace('<',r'\u003c')),encoding='utf8')
+write_html(raw)
