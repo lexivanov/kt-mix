@@ -16,6 +16,12 @@ main{padding-bottom:48px}
 header{background:#090909;border-bottom:1px solid #333}
 .mast,nav,.brand,.heading,.pageTitle,.between,.row,.stepper,.stats,.actions button,.primary,.steps button,.role,.tools{display:flex;align-items:center}
 .mast,.between{justify-content:space-between}
+.fileAction{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+#importButton{background:transparent}
+#importButton svg{color:var(--orange)}
+#preview .pageTitle{flex-wrap:wrap}
+#exportButton{margin-left:auto}
+#storageWarning:not(:empty){padding-top:12px;font-size:14px}
 .brand{gap:10px;white-space:nowrap}
 .brand svg{width:43px;height:43px;color:var(--orange)}
 .brand strong{font:bold italic 25px/1 Arial,sans-serif;letter-spacing:-1.5px;-webkit-text-stroke:1px}
@@ -169,10 +175,11 @@ body:has(dialog[open]){overflow:hidden}
 dialog #roster{position:static;height:88vh;height:88dvh;max-height:100%;border:0;padding-bottom:env(safe-area-inset-bottom)}
 dialog #cart{flex:1}
 dialog #close{display:block}
-@media(max-width:700px){
- .mast{flex-direction:column}
- .brand{align-self:flex-start;height:56px;gap:7px}
- .brand small{display:block;font-size:11px;padding-left:8px}
+@media(max-width:820px){
+ .mast{flex-wrap:wrap}
+ .brand{height:56px;gap:7px}
+ #importButton{padding-inline:10px;gap:5px;font-size:13px}
+ nav{order:1}
  .brand strong{font-size:21px}
  .brand svg{width:34px;height:34px}
  nav{width:100%}
@@ -195,6 +202,7 @@ dialog #close{display:block}
  .choices{grid-template-columns:1fr}
 }
 @media(max-width:560px){
+ #exportButton{width:100%}
  .unit{display:block;padding:8px 12px}
  .unit summary{min-height:46px;gap:9px}
  .unit details[open] summary{margin-right:0}
@@ -230,6 +238,8 @@ dialog #close{display:block}
  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
  <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 15v5h18v-5"/></symbol>
  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
  <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
  <symbol id="ranks" viewBox="0 0 24 24"><path d="m3 19 9-6 9 6M3 12l9-6 9 6"/></symbol>
@@ -244,10 +254,13 @@ dialog #close{display:block}
    <button data-page="preview"><svg class="icon"><use href="#eye"/></svg>Предпросмотр</button>
    <button data-page="about"><svg class="icon"><use href="#book"/></svg>О проекте</button>
   </nav>
+  <button id="importButton" class="fileAction" onclick="$('rosterFile').click()" title="Загрузить отряд из файла .txt"><svg class="icon"><use href="#upload"/></svg>Импорт</button>
+  <input hidden type="file" id="rosterFile" accept=".txt,text/plain" aria-label="Файл отряда">
  </div>
 </header>
 <noscript>Для работы конструктора откройте распакованный index.html в браузере с JavaScript.</noscript>
 <main class="wrap">
+ <div id="storageWarning" role="status" class="warn"></div>
  <section id="builder">
   <div class="pageTitle"><h1>Конструктор отряда</h1><span class="stripe"></span></div>
   <div class="layout">
@@ -290,7 +303,9 @@ dialog #close{display:block}
   <div class="bar"><button id="openRoster" aria-haspopup="dialog" onclick="openRoster()"><svg class="icon"><use href="#squad"/></svg><span id="brief"></span><span>Состав ↑</span></button></div>
  </section>
  <section id="preview" hidden>
-  <div class="pageTitle"><h1>Предпросмотр отряда</h1><span class="stripe"></span></div>
+  <div class="pageTitle"><h1>Предпросмотр отряда</h1><span class="stripe"></span>
+   <button id="exportButton" class="fileAction primary" onclick="downloadRoster()" disabled><svg class="icon"><use href="#download"/></svg>Экспорт в .txt</button>
+  </div>
   <div id="sheet"></div>
   <div id="carePanel"></div><div id="active"></div>
  </section>
@@ -307,7 +322,10 @@ dialog #close{display:block}
     <li>На шаге «Уловки» выбери до 4 стратегических и 4 тактических уловок. Условия применения остаются прежними.</li>
     <li>В предпросмотре проверь состав и взаимодействия. Подбери экипировку отдельно — до 5 предметов для двух команд или 6 для трёх, из них до 4 универсальных.</li>
    </ol>
-   <p class="dim">Конструктор проверяет основные лимиты. Парные выборы, ограничения оружия и условия применения способностей сверяй с карточками. Пометки о поддержке основаны на поиске по тексту правил. Состав хранится до обновления или закрытия страницы.</p>
+   <p class="dim">Конструктор проверяет основные лимиты. Парные выборы, ограничения оружия и условия применения способностей сверяй с карточками. Пометки о поддержке основаны на поиске по тексту правил.</p>
+   <h3>Как сохранить отряд</h3>
+   <p>Браузер автоматически запоминает последний состав, оружие и уловки на этом устройстве. Сброс состава удаляет автосохранение. Отметки о спасении действуют только до перезагрузки.</p>
+   <p>Для резервной копии или переноса на другое устройство открой «Предпросмотр» и нажми «Экспорт в .txt». Вернуть отряд можно через «Импорт» в шапке. Очки пересчитываются по текущей базе.</p>
   </article>
   <details class="panel"><summary>Правила матча и смешанного режима</summary><div id="core"></div></details>
   <details class="panel"><summary>Примеры отрядов</summary><p>Загрузка примера заменит текущий состав и уловки. В каждом отряде по 1000 OP.</p><div id="presets"></div></details>
@@ -343,8 +361,8 @@ dialog #close{display:block}
 <script id="data" type="application/json">@@DATA@@</script><script>
 const D=JSON.parse(document.querySelector('#data').textContent),A=D.teams,$=id=>document.getElementById(id),fac=$('fac'),tm=$('team'),find=$('search'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const ployTypes=[
- {name:'Стратегические',key:'Strategy Ploys',selected:new Set()},
- {name:'Тактические',key:'Firefight Ploys',selected:new Set()}
+ {name:'Стратегические',prefix:'Стратегическая:',key:'Strategy Ploys',selected:new Set()},
+ {name:'Тактические',prefix:'Тактическая:',key:'Firefight Ploys',selected:new Set()}
 ]
 const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>'
 function link(url,label){
@@ -353,6 +371,161 @@ function link(url,label){
 }
 const source=i=>link(A[i].url,'Правила ↗')
 let basket={},gear={},saved=new Set(),careIndex=''
+
+// Файл и локальная копия используют один формат. Цены из комментариев не читаем.
+const rosterHeader='Kill Team Mix / 1'
+const storageKey='kt-mix.roster.v1'
+let lastRoster=''
+function rosterText(){
+ const models=entries()
+ if(!models.length)return ''
+ const factions=[...new Set(models.map(b=>A[b.i].faction))]
+ const lines=[rosterHeader,'# '+factions.join(' / ')+' · '+$('total').textContent]
+ for(const i of new Set(models.map(b=>b.i))){
+  lines.push('','['+A[i].team+']')
+  for(const {i:team,k,u,n} of models){
+   if(team!==i)continue
+   for(let l=0;l<n;l++){
+    const [weapon]=u.armoury[gear[k+':'+l]||0]
+    lines.push('- '+u.name+' | '+weapon)
+   }
+  }
+  for(const type of ployTypes)for(const id of type.selected){
+   if(id.startsWith(i+':'))lines.push(type.prefix+' '+ployName(type,id))
+  }
+ }
+ return lines.join('\n')+'\n'
+}
+
+// До успешной проверки всех строк действующий отряд остаётся без изменений.
+function parseRoster(text){
+ const lines=text.split(/\r\n?|\n/)
+ if(lines[0].trim()!==rosterHeader)throw Error('Ожидался текстовый файл отряда с первой строкой «'+rosterHeader+'».')
+ const counts={},weapons={},choices=ployTypes.map(()=>new Set())
+ const teams=new Set()
+ let i=-1,hasUnit=false
+ for(let row=1;row<lines.length;row++){
+  const line=lines[row].trim()
+  if(!line||line.startsWith('#'))continue
+  const fail=message=>{throw Error('Строка '+(row+1)+'. '+message)}
+  if(line.startsWith('[')&&line.endsWith(']')){
+   if(i!==-1&&!hasUnit)fail('В предыдущей команде нет оперативников.')
+   const team=line.slice(1,-1).trim()
+   i=A.findIndex(z=>z.team===team)
+   if(i===-1)fail('Команда не найдена в базе.')
+   if(teams.has(i))fail('Повторный раздел той же команды.')
+   teams.add(i)
+   hasUnit=false
+   continue
+  }
+  if(i===-1)fail('Укажи команду в квадратных скобках.')
+  if(line.startsWith('-')){
+   const parts=line.slice(1).split('|').map(s=>s.trim())
+   if(parts.length!==2)fail('Формат строки бойца «- Имя | Оружие».')
+   const j=A[i].units.findIndex(u=>u.name===parts[0])
+   if(j===-1)fail('В этой команде нет такого оперативника.')
+   const u=A[i].units[j],k=i+':'+j,copy=counts[k]||0
+   if(copy>=u.max)fail('Превышен лимит копий бойца '+u.name+'.')
+   const option=u.armoury.findIndex(([name])=>name===parts[1])
+   if(option===-1)fail('Неизвестный комплект оружия для '+u.name+'.')
+   counts[k]=copy+1
+   weapons[k+':'+copy]=option
+   hasUnit=true
+   continue
+  }
+  const type=ployTypes.findIndex(t=>line.startsWith(t.prefix))
+  if(type===-1)fail('Не удалось распознать строку отряда.')
+  const {prefix,key}=ployTypes[type]
+  const j=A[i].rules[key].indexOf(line.slice(prefix.length).trim())
+  if(j===-1)fail('Уловка не найдена у этой команды в указанной категории.')
+  const id=i+':'+j
+  if(choices[type].has(id))fail('Уловка указана дважды.')
+  if(choices[type].size>=4)fail('Допустимо до четырёх уловок каждого типа.')
+  choices[type].add(id)
+ }
+ if(!hasUnit)throw Error('Добавь хотя бы одного оперативника в каждый раздел команды.')
+ return {counts,weapons,choices,firstTeam:teams.values().next().value}
+}
+function applyRoster({counts,weapons,choices,firstTeam}){
+ resetRoster()
+ basket=counts
+ gear=weapons
+ ployTypes.forEach((type,index)=>type.selected=choices[index])
+ go(firstTeam)
+}
+function saveRoster(){
+ const text=rosterText()
+ if(text===lastRoster)return
+ try{
+  if(text)localStorage.setItem(storageKey,text)
+  else localStorage.removeItem(storageKey)
+  lastRoster=text
+  $('storageWarning').textContent=''
+ }catch{
+  $('storageWarning').textContent='Не удалось обновить автосохранение в этом браузере. Сохрани отряд в .txt через предпросмотр.'
+ }
+}
+function restoreRoster(){
+ let text
+ try{
+  text=localStorage.getItem(storageKey)
+ }catch{
+  $('storageWarning').textContent='Автосохранение недоступно. Для переноса отряда используй экспорт и импорт .txt.'
+ }
+ if(text){
+  let roster
+  try{roster=parseRoster(text)}
+  catch{
+   $('storageWarning').textContent='Не удалось прочитать автосохранение. Следующее изменение состава заменит его.'
+  }
+  if(roster){
+   lastRoster=text
+   applyRoster(roster)
+   return
+  }
+ }
+ go(49)
+}
+function downloadRoster(){
+ const text=rosterText()
+ if(!text)return
+ const file=new Blob(['\uFEFF',text],{type:'text/plain;charset=utf-8'})
+ const url=URL.createObjectURL(file)
+ const a=document.createElement('a')
+ a.href=url
+ a.download='KT-Mix-'+A[entries()[0].i].team.replace(/[\\/:*?"<>|]/g,'-')+'.txt'
+ document.body.append(a)
+ a.click()
+ a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('rosterFile').onchange=event=>{
+ const file=event.target.files[0]
+ event.target.value=''
+ if(!file)return
+ if(file.size>256*1024){
+  alert('Файл больше 256 КБ. Выбери текстовый файл отряда.')
+  return
+ }
+ const reader=new FileReader()
+ const button=$('importButton')
+ button.disabled=true
+ reader.onloadend=()=>{button.disabled=false}
+ reader.onerror=()=>alert('Не удалось прочитать файл. Текущий отряд не изменён.')
+ reader.onload=()=>{
+  let roster
+  try{roster=parseRoster(reader.result)}
+  catch(error){
+   alert('Импорт отменён. '+error.message+'\nТекущий отряд не изменён.')
+   return
+  }
+  if(entries().length&&!confirm('Заменить текущий отряд и автосохранение составом из файла «'+file.name+'»?'))return
+  applyRoster(roster)
+  page('preview')
+ }
+ reader.readAsText(file,'UTF-8')
+}
+
 function openRoster(){
  const dialog=$('mobile')
  dialog.append($('roster'))
@@ -446,6 +619,8 @@ function updateSummary(){
  $('brief').innerHTML='Бойцов · '+count+(total?' &nbsp; Уловок · '+total:'')+
   ($('status').className?' &nbsp; ⚠':'')+'<small>'+$('total').textContent+'</small>'
  $('count').textContent=count
+ $('exportButton').disabled=!count
+ saveRoster()
 }
 function selectedPloys(){
  return ployTypes.map(type=>'<h3>'+type.name+' · '+type.selected.size+'/4</h3>'+
@@ -656,5 +831,5 @@ function compare7(){
 }
 $('metric').onchange=compare7;compare7()
 
-go(49)
+restoreRoster()
 </script></body></html>

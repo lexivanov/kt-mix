@@ -1,4 +1,11 @@
-const fs=require('fs'),assert=require('assert'),{JSDOM}=require('jsdom'),w=new JSDOM(fs.readFileSync('../index.html','utf8'),{runScripts:'dangerously'}).window,g=x=>w.document.getElementById(x),d=JSON.parse(g('data').textContent)
+const fs=require('fs'),assert=require('assert'),{JSDOM}=require('jsdom')
+const html=fs.readFileSync('../index.html','utf8'),storageKey='kt-mix.roster.v1'
+function openSite(saved){
+ return new JSDOM(html,{runScripts:'dangerously',url:'https://kt-mix.test/',beforeParse(win){
+  if(saved)win.localStorage.setItem(storageKey,saved)
+ }}).window
+}
+const w=openSite(),g=x=>w.document.getElementById(x),d=JSON.parse(g('data').textContent)
 assert.deepEqual(d,JSON.parse(fs.readFileSync('../KT-Mix-DATA.json')))
 for(let b of g('presets').children){b.click();console.log(b.textContent,g('total').textContent);assert(g('total').textContent.startsWith('1000/'));assert(!g('status').className)}
 let label=id=>g('carePanel').querySelector('[value="'+id+'"][type=checkbox]').parentElement.textContent
@@ -14,6 +21,9 @@ console.log('PASS')
 w.example();assert(g('total').textContent.includes('1000/1000 OP · 6/6 APts'));g('diff').querySelector('button').click();console.log(g('diff').textContent.slice(0,200))
 Object.values(d.stress.after.results).forEach((rows,t)=>rows.forEach((x,k)=>{
  w.loadStress(t,k);assert.equal(g('total').textContent,x.op+'/1000 OP · '+x.ap+'/6 APts');assert(!g('status').className,g('status').textContent)
+ const text=w.rosterText()
+ w.applyRoster(w.parseRoster(text))
+ assert.equal(w.rosterText(),text)
 }))
 console.log('72 loads PASS')
 
@@ -98,3 +108,102 @@ assert.equal(d.teams.reduce((n,t)=>n+t.units.length,0),469)
 assert.equal(d.teams.reduce((n,t)=>n+t.count,0),77302)
 for(const z of d.teams)for(const key of ['Strategy Ploys','Firefight Ploys'])assert.equal(z.rules[key].length,4)
 console.log('Navigation, roster, weapons and ploys PASS')
+
+async function checkFiles(){
+ assert(!w.localStorage.getItem(storageKey))
+ assert(g('exportButton').disabled)
+ w.go(49)
+ click(plus)
+ click(plus)
+ const weapon=one('#cart select[data-id="49:2:1"]')
+ weapon.value='1'
+ weapon.dispatchEvent(new w.Event('change'))
+ assert(w.localStorage.getItem(storageKey).includes('Fusion blaster'))
+ w.change(34,1,1)
+ click('#ployStep')
+ choose(0,'49:0')
+ // Two different teams have a ploy with this same name.
+ choose(1,'49:3')
+ choose(1,'34:2')
+ const text=w.localStorage.getItem(storageKey)
+ assert(text.includes('Стратегическая: PATIENT HUNTERS'))
+ assert.equal(text.match(/SAVIOUR PROTOCOLS/g).length,2)
+ assert(text.includes('- XV26 Infiltrator | Burst cannon\n- XV26 Infiltrator | Fusion blaster'))
+ const reload=openSite(text)
+ assert.equal(reload.rosterText(),text)
+ assert.equal(reload.document.getElementById('count').textContent,'3')
+ reload.close()
+
+ // Capture the file that would go to the browser's download manager.
+ let blob,download
+ w.URL.createObjectURL=file=>{blob=file;return 'blob:test'}
+ w.HTMLAnchorElement.prototype.click=function(){download=this.download}
+ tab('preview')
+ click('#exportButton')
+ assert(download.endsWith('.txt'))
+ assert(blob.type.startsWith('text/plain'))
+ const content=await new Promise((resolve,reject)=>{
+  const reader=new w.FileReader()
+  reader.onload=()=>resolve(reader.result)
+  reader.onerror=reject
+  reader.readAsText(blob)
+ })
+ assert.equal(content,text)
+ const notices=[]
+ w.alert=msg=>notices.push(msg)
+ async function upload(contents,accept=true){
+  const input=g('rosterFile')
+  const file=new w.File([contents],'отряд.txt',{type:'text/plain'})
+  Object.defineProperty(input,'files',{value:[file],configurable:true})
+  w.confirm=()=>accept
+  input.dispatchEvent(new w.Event('change'))
+  for(let tries=0;g('importButton').disabled&&tries<100;tries++)await new Promise(resolve=>setTimeout(resolve,5))
+  assert(!g('importButton').disabled)
+ }
+ w.clearCart()
+ assert.equal(w.localStorage.getItem(storageKey),null)
+ await upload('\uFEFF'+content.replaceAll('\n','\r\n'))
+ assert(!g('preview').hidden)
+ assert.equal(w.localStorage.getItem(storageKey),text)
+ assert.equal(w.rosterText(),text)
+ w.example()
+ const previous=w.rosterText()
+ await upload(content,false)
+ assert.equal(w.rosterText(),previous)
+ assert.equal(notices.length,0)
+ for(const invalid of [
+  '',content.replace('Fusion blaster','Unknown weapon'),content.replace('PATIENT HUNTERS','SLIP AWAY'),
+  content.replace('XV26 Infiltrator','Unknown unit'),content.replace('[Pathfinders]','[Unknown team]'),
+  content+'Тактическая: SAVIOUR PROTOCOLS',content+'[Farstalker Kinband]',
+  content+'Стратегическая: RECON SWEEP\nСтратегическая: SUPPRESSING FIRE\nСтратегическая: BONDED\nСтратегическая: TAKE COVER',
+  content+'<script>bad</script>',content+'#'.repeat(256*1024)
+ ]){
+  await upload(invalid)
+  assert(notices.pop())
+  assert.equal(w.rosterText(),previous)
+  assert.equal(w.localStorage.getItem(storageKey),previous)
+ }
+ await upload(content)
+ assert.equal(w.rosterText(),text)
+ w.change(34,1,-1)
+ const draft=w.localStorage.getItem(storageKey)
+ assert.equal(draft.match(/SAVIOUR PROTOCOLS/g).length,1)
+ assert(!draft.includes('[Pathfinders]'))
+ const partial=openSite(draft)
+ assert.equal(partial.rosterText(),draft)
+ partial.close()
+ const corrupt=openSite('broken')
+ assert(corrupt.document.getElementById('storageWarning').textContent)
+ assert.equal(corrupt.localStorage.getItem(storageKey),'broken')
+ corrupt.example()
+ assert.equal(corrupt.localStorage.getItem(storageKey),previous)
+ corrupt.close()
+ // Opaque origins in jsdom reject access to localStorage.
+ const blocked=new JSDOM(html,{runScripts:'dangerously'}).window
+ blocked.example()
+ assert(blocked.document.getElementById('storageWarning').textContent)
+ assert.equal(blocked.rosterText(),previous)
+ blocked.close()
+ console.log('TXT round-trip, validation, cancel and localStorage PASS')
+}
+checkFiles().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>w.close())
