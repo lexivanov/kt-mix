@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
+<meta name="description" content="Неофициальный конструктор для третьей редакции Kill Team. Собери отряд из двух или трёх команд одной фракции, выбери оружие и уловки.">
 <title>Kill Team Mix · Конструктор отряда</title>
 <style>
 *{box-sizing:border-box}
@@ -74,7 +75,7 @@ details.panel[open]{padding-bottom:16px}
 .unit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 14px;gap:0 12px;margin-top:8px;border-radius:8px}
 .unit.picked{border-color:#99512d;box-shadow:inset 3px 0 var(--orange)}
 .unit summary{display:flex;align-items:center;gap:12px;list-style:none;padding:4px 0;min-height:52px}
-.unit summary::-webkit-details-marker,.grid::-webkit-details-marker{display:none}
+.unit summary::-webkit-details-marker{display:none}
 .role{width:38px;height:38px;flex:none;justify-content:center;border:1px solid #444448;background:#28282b;border-radius:6px;color:#c7c7cc}
 .leader{color:var(--soft);border-color:#734226;background:#36251d}
 .stats{gap:6px 13px;flex-wrap:wrap;font-weight:450;font-variant-numeric:tabular-nums;margin-top:4px}
@@ -135,14 +136,12 @@ details.panel[open]{padding-bottom:16px}
 #preview .between{flex-wrap:wrap}
 #about li{margin-bottom:8px}
 #about ol{padding-left:22px}
-#all div{padding:6px 0;border-bottom:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:9px 3px;text-align:right}
 td:first-child,th:first-child{text-align:left}
-tr,.grid{border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:1.55fr repeat(3,1fr);padding:12px 0;font-size:clamp(12px,3.55vw,16px);text-align:right;font-variant-numeric:tabular-nums}
-.grid span:first-child{text-align:left}
-#comp{margin-bottom:15px}
+tr{border-bottom:1px solid var(--line)}
+#pbody{font-variant-numeric:tabular-nums}
+#pbody td+td{white-space:nowrap}
 @media(hover:hover){
  button:enabled:hover{filter:brightness(1.2);border-color:var(--soft)}
  .unit:hover{background:#212123}
@@ -248,7 +247,7 @@ dialog #close{display:block}
 </svg>
 <header>
  <div class="wrap mast">
-  <div class="brand"><svg aria-hidden="true"><use href="#skull"/></svg><strong>KILL TEAM <i>MIX</i></strong><small>3-я редакция · v0.7</small></div>
+  <div class="brand"><svg aria-hidden="true"><use href="#skull"/></svg><strong>KILL TEAM <i>MIX</i></strong><small>3-я редакция</small></div>
   <nav aria-label="Разделы">
    <button data-page="builder" aria-current="page"><svg class="icon"><use href="#target"/></svg>Конструктор</button>
    <button data-page="preview"><svg class="icon"><use href="#eye"/></svg>Предпросмотр</button>
@@ -258,7 +257,7 @@ dialog #close{display:block}
   <input hidden type="file" id="rosterFile" accept=".txt,text/plain" aria-label="Файл отряда">
  </div>
 </header>
-<noscript>Для работы конструктора откройте распакованный index.html в браузере с JavaScript.</noscript>
+<noscript>Для работы конструктора включи JavaScript в браузере.</noscript>
 <main class="wrap">
  <div id="storageWarning" role="status" class="warn"></div>
  <section id="builder">
@@ -312,32 +311,25 @@ dialog #close{display:block}
  <section id="about" hidden>
   <div class="pageTitle"><h1>О проекте</h1><span class="stripe"></span></div>
   <article class="panel">
-   <h2>Kill Team Mix · v0.7</h2>
-   <p class="dim">Неофициальный режим для третьей редакции · 20 декабря 2026</p>
-   <p>Собери отряд из двух или трёх команд одной фракции. Например, к стелс-костюмам XV26 можно добавить медика следопытов и веспидов. В базе 9 фракций, 50 команд и 469 карточек.</p>
+   <h2>Kill Team Mix</h2>
+   <p class="dim">Неофициальный режим для третьей редакции Kill Team</p>
+   <p>Собери отряд из двух или трёх команд одной фракции. Например, к стелс-костюмам XV26 можно добавить медика следопытов и веспидов.</p>
    <h3>Как собрать отряд</h3>
    <ol>
-    <li>Выбери фракцию и команду. Добавь бойцов кнопкой «+», затем переключи команду. На весь отряд доступно 1000 OP и одно место лидера. Остаток очков сгорает.</li>
+    <li>Выбери фракцию и команду. Добавь бойцов кнопкой «+», затем переключи команду. Можно потратить до 1000 OP и взять не больше одного лидера.</li>
     <li>В «Составе» выбери оружие для каждой модели в пределах 6 APts. По умолчанию выбран самый дешёвый комплект.</li>
-    <li>На шаге «Уловки» выбери до 4 стратегических и 4 тактических уловок. Условия применения остаются прежними.</li>
+    <li>На шаге «Уловки» выбери до 4 стратегических и 4 тактических уловок. Условия применения смотри в правилах команды.</li>
     <li>В предпросмотре проверь состав и взаимодействия. Подбери экипировку отдельно — до 5 предметов для двух команд или 6 для трёх, из них до 4 универсальных.</li>
    </ol>
-   <p class="dim">Конструктор проверяет основные лимиты. Парные выборы, ограничения оружия и условия применения способностей сверяй с карточками. Пометки о поддержке основаны на поиске по тексту правил.</p>
+   <p class="dim">Конструктор проверяет основные лимиты. Парные выборы, ограничения оружия и условия применения способностей сверяй с карточками.</p>
    <h3>Как сохранить отряд</h3>
    <p>Браузер автоматически запоминает последний состав, оружие и уловки на этом устройстве. Сброс состава удаляет автосохранение. Отметки о спасении действуют только до перезагрузки.</p>
    <p>Для резервной копии или переноса на другое устройство открой «Предпросмотр» и нажми «Экспорт в .txt». Вернуть отряд можно через «Импорт» в шапке. Очки пересчитываются по текущей базе.</p>
   </article>
-  <details class="panel"><summary>Правила матча и смешанного режима</summary><div id="core"></div></details>
+  <details class="panel"><summary>Правила смешанного отряда и матча</summary><div id="core"></div></details>
   <details class="panel"><summary>Примеры отрядов</summary><p>Загрузка примера заменит текущий состав и уловки. В каждом отряде по 1000 OP.</p><div id="presets"></div></details>
-  <details class="panel"><summary>18 взаимодействий по 9 фракциям</summary><p>Ограничения относятся к применению способностей в игре. Загрузка заменит состав указанными бойцами.</p><div id="lab"></div></details>
-<details class="panel" id="prices"><summary>Цены оперативников</summary><select id="plist" aria-label="Команда для прайса"></select><div id="pbody"></div><button onclick="go(+$('plist').value)">Открыть команду в конструкторе</button></details>
-<details class="panel" id="stress"><summary>Стресс-тест · 9 фракций × 8 показателей</summary>
-<p>Для каждой строки отдельно искали максимум. Нажми на фракцию, чтобы сравнить два состава. Эталон — лучший результат одной штатной команды фракции без лимита APts.</p>
-<select id="metric" aria-label="Показатель"></select><p class="dim" id="hint"></p><div id="comp"></div>
-<small>Считаем один лучший повторяемый профиль на бойца по открытой цели. Нет перемещений, дистанций, укрытий, усилений, ответных действий и очков миссии. Учтена часть оружейных правил и ограничений набора. Один из возможных максимумов не показывает вероятность победы.</small></details>
-<details class="panel"><summary>Как изменились цены с v0.6</summary><div id="diff"></div></details>
-<details class="panel"><summary>Как получены цены и что не проверено</summary><div id="method"></div></details>
-<details class="panel"><summary>Сводка по 50 командам</summary><div id="all"></div></details>
+  <details class="panel"><summary>Взаимодействия бойцов</summary><p>Ограничения относятся к применению способностей в игре. Загрузка связки заменит отряд указанными бойцами и сбросит уловки.</p><div id="lab"></div></details>
+  <details class="panel" id="prices"><summary>Цены оперативников</summary><select id="plist" aria-label="Цены бойцов команды"></select><div id="pbody"></div><button onclick="go(+$('plist').value)">Открыть команду в конструкторе</button></details>
  </section>
 </main>
 <dialog id="mobile" aria-label="Состав отряда"></dialog>
@@ -650,11 +642,10 @@ function stats(u,armoury=false){
  const cost=armoury?'<span><strong>'+min+(max===min?'':'–'+max)+'</strong> APts</span>':''
  return '<span class="stats"><span><strong>'+a+'</strong> APL</span><span><strong>'+m+'″</strong> ход</span><span><strong>'+s+'+</strong> SV</span><span><strong>'+w+'</strong> W</span>'+cost+'</span>'
 }
-for(let k of ['core','method'])$(k).innerHTML=D[k].map(p=>{let [a,b]=p.split('|');return '<p><b>'+esc(a)+'</b><br>'+esc(b)+'</p>'}).join('')
+$('core').innerHTML=D.core.map(p=>{let [a,b]=p.split('|');return '<p><b>'+esc(a)+'</b><br>'+esc(b)+'</p>'}).join('')
 $('core').innerHTML+='<p><b>Универсальная экипировка</b><br>'+esc(D.universal.join(' · '))+'</p>'+D.sources.map((v,i)=>link(v,['Core Rules','Approved Ops 2026','Universal Equipment'][i])).join(' / ')
-$('all').innerHTML='<p>77 302 варианта по числу карточек. Рядом с диапазоном указано число вариантов.</p>'+A.map((z,i)=>'<div><button onclick="go('+i+')">'+esc(z.team)+'</button> '+z.lo+'–'+z.hi+' · '+z.count+'</div>').join('')
 fac.innerHTML=[...new Set(A.map(z=>z.faction))].sort().map(f=>'<option>'+esc(f)+'</option>').join('')
-function go(i){fac.value=A[i].faction;tm.innerHTML=A.map((z,k)=>z.faction===fac.value?'<option value="'+k+'">'+esc(z.team)+'</option>':'').join('');tm.value=i;find.value='';$('all').parentElement.open=false;draw();if($('builder').hidden)step(false)}
+function go(i){fac.value=A[i].faction;tm.innerHTML=A.map((z,k)=>z.faction===fac.value?'<option value="'+k+'">'+esc(z.team)+'</option>':'').join('');tm.value=i;find.value='';draw();if($('builder').hidden)step(false)}
 fac.onchange=()=>go(A.findIndex(z=>z.faction===fac.value));tm.onchange=()=>go(+tm.value);find.oninput=draw
 function demo(g,p=-1){
  resetRoster();let list=g.split(' ')
@@ -665,7 +656,7 @@ function demo(g,p=-1){
 function card(c,b=false){
  let [risk,keys,title,body,fix]=c
  let tags=keys.map(k=>{let [i,j]=k.split('.'),z=A[i];return link(z.url,z.units[j].name)})
- return '<details class="panel"><summary>'+risk+' · '+esc(title)+'</summary><p>'+tags.join(' + ')+'</p><p>'+esc(body)+'</p><p><em>'+esc(fix)+'</em></p>'+(b?'<button onclick="demo(this.dataset.g)" data-g="'+keys.join(' ')+'">Загрузить связку</button>':'')+'</details>'
+ return '<details class="panel"><summary>'+esc(risk)+' · '+esc(title)+'</summary><p>'+tags.join(' + ')+'</p><p>'+esc(body)+'</p><p><em>'+esc(fix)+'</em></p>'+(b?'<button onclick="demo(this.dataset.g)" data-g="'+keys.join(' ')+'">Загрузить связку</button>':'')+'</details>'
 }
 $('presets').innerHTML=D.presets.map(([n,g],i)=>'<button style="margin:3px" onclick="demo(this.dataset.g,'+i+')" data-g="'+g+'">'+esc(n)+'</button>').join('')
 $('lab').innerHTML=D.lab.map(c=>card(c,true)).join('')
@@ -690,13 +681,10 @@ function renderCare(B){
  '<button onclick="saved.clear();renderCare(entries())">Новый ход · снять отметки</button><p class="dim">Замена состава или закрытие страницы сбрасывает отметки.</p></details>'
 }
 
-let changes=A.flatMap((z,i)=>z.units.filter(u=>u.max&&u.points!==u.old).map(u=>({i,u,delta:u.points-u.old}))).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))
-$('diff').innerHTML='<p>Изменено цен — '+changes.length+'.</p>'+changes.map(({i,u,delta})=>'<p><button onclick="this.closest(&quot;details&quot;).open=false;go('+i+')">'+esc(u.name)+'</button> '+u.old+' → '+u.points+'<br><small>'+esc(u.reason)+'</small></p>').join('')
 function entries(){return Object.keys(basket).map(k=>{let [i,j]=k.split(':').map(Number);return {k,i,j,u:A[i].units[j],n:basket[k]}})}
 function change(i,j,d){let k=i+':'+j,u=A[i].units[j],n=(basket[k]||0)+d;if(n<0||n>u.max)return;if(d<0){delete gear[k+':'+n];saved.delete(k+':'+n)}if(n)basket[k]=n;else delete basket[k];update()}
 function clearCart(){resetRoster();closeRoster();update()}
-function load(i,k){resetRoster();A[i][k].forEach((n,j)=>{if(n)basket[i+':'+j]=n});go(i);step(false)}
-function example(){resetRoster();for(let k of ['49:0','49:1','49:3','14:2','34:2','34:4','34:5','14:6','14:10'])basket[k]=1;gear={"49:0:0":1,"49:3:0":1};go(49);step(false)}
+function example(){resetRoster();for(const k of D.example)basket[k.replace('.',':')]=1;gear={"49:0:0":1,"49:3:0":1};go(49);step(false)}
 function removeOne(i,j,l){let k=i+':'+j;for(let a=l;a<basket[k]-1;a++){if(saved.has(k+':'+(a+1)))saved.add(k+':'+a);else saved.delete(k+':'+a)}for(let a=l;a<basket[k]-1;a++)gear[k+':'+a]=gear[k+':'+(a+1)]||0;change(i,j,-1)}
 function meter(n,limit,unit){
  return '<div class="'+(n>limit?'warn':'')+'"><strong>'+n+'</strong><small> / '+limit+' '+unit+'</small>'+
@@ -736,7 +724,7 @@ function update(){
  updateSummary()
  renderCare(B)
  const matches=D.lab.filter(c=>c[1].every(k=>basket[k.replace('.',':')]))
- $('active').innerHTML=matches.length?'<p><b>Взаимодействия в отряде · '+matches.length+'</b></p>'+matches.map(c=>card(c)).join(''):B.length?'<small>Совпадений с 18 примерами нет. Остальные сочетания требуют проверки.</small>':''
+ $('active').innerHTML=matches.length?'<p><b>Взаимодействия в отряде · '+matches.length+'</b></p>'+matches.map(c=>card(c)).join(''):''
  if(!$('preview').hidden)preview(B,T)
  const pos=$('cart').scrollTop
  const focus=document.activeElement?.dataset?.id
@@ -753,6 +741,7 @@ function update(){
 }
 function unitRow(i,j){
  const u=A[i].units[j],name=esc(u.name),costs=u.armoury.map(o=>o[1])
+ const traits=u.traits.filter(t=>!u.allyCandidate?.includes(t))
  const role=u.leader?'ranks':u.care?'squad':'target'
  const controls=u.status?'<small>'+esc(u.status)+'</small>':
   '<div class="stepper"><button aria-label="Убрать '+name+'" onclick="change('+i+','+j+',-1)">−</button>'+
@@ -762,14 +751,11 @@ function unitRow(i,j){
   '<div class="unitInfo"><small>'+esc(u.keywords)+'<br><em>'+esc(D.careRules.types[u.careType])+
   (u.care?(u.care.kind==='medical'?' · медицина':' · ремонт')+(u.care.save?' и спасение':''):'')+'</em>'+
   (u.allyCandidate?'<br><em>Возможна поддержка союзников · '+esc(u.allyCandidate.join(' · '))+'</em>':'')+
-  (u.review?'<br>Проверить отдельно · '+esc(u.review.join(' · ')):'')+
-  (u.name==='XV26 Lodestar'?'<br>Electrochaff Launcher · 6/10':'')+
-  (u.limitedBonus?'<br><em>Limited · +0,04 к индексу · 0 APts за профиль</em>':'')+
-  '<br>'+esc(u.traits.join(' · '))+'</small>'+
+  (u.weapons.some(w=>w[5].includes('Limited'))?'<br>Профили Limited не расходуют APts.':'')+
+  (traits.length?'<br>'+esc(traits.join(' · ')):'')+'</small>'+
   u.weapons.map(([r,n,a,h,d,t])=>'<p><em>'+esc(n)+'</em><br>'+[r?'ББ':'Стр.',a,h,d,esc(t)].join(' · ')+'</p>').join('')+
-  '<small>Вооружение · '+[...new Set(costs)].join('/')+' APts · макс. '+u.max+' · мест '+u.slot+
-  (u.points?'<br><b>'+esc(u.reason)+'</b><br>Поправка до нормировки '+(u.adjustOP>0?'+':'')+u.adjustOP+' OP':'')+
-  '<br>Индекс '+u.score+' · полезность '+u.utility+'/4 · было '+(u.old||'—')+' OP</small></div></details>'+
+  '<small>Вооружение · '+[...new Set(costs)].join('/')+' APts'+
+  (u.max?' · Лимит в отряде — '+u.max:'')+'</small></div></details>'+
   '<div class="tools"><span class="price">'+(u.points||'—')+' <small>OP</small></span>'+controls+'</div></div>'
 }
 function draw(){
@@ -784,12 +770,10 @@ function draw(){
   if(!rows)return
   h+='<section class="team"><div class="between"><div><div class="tag">'+esc(z.faction)+'</div><h2>'+esc(z.team)+'</h2></div>'+
    '<button class="quiet" aria-expanded="false" aria-controls="rules'+i+'" onclick="toggleRules(this)">'+icon('book')+' Правила</button></div>'+
-   '<article hidden class="panel" id="rules'+i+'">'+source(i)+'<p>'+
-   (z.forced.length?'Фиксированные карты в модели — '+esc(z.forced.join(', '))+'. ':'')+esc(z.note)+'</p>'+
+   '<article hidden class="panel" id="rules'+i+'">'+source(i)+
+   (z.note?'<p><b>Штатный состав</b><br>'+esc(z.note)+'</p>':'')+
    Object.entries(z.rules).map(([k,v])=>'<p><b>'+esc(k)+'</b><br>'+esc(v.join(' · '))+'</p>').join('')+
-   '<small>'+z.count+' вар. · '+z.slots+' мест · медиана '+z.median+' OP без APts · ★ лидер</small>'+
-   '<p>Заменить состав эталоном для сравнения OP</p><button onclick="load('+i+',\'cheap\')">Мин. '+z.lo+'</button> '+
-   '<button onclick="load('+i+',\'expensive\')">Макс. '+z.hi+'</button></article>'+rows+'</section>'
+   '<small>★ Лидер · В смешанном отряде можно взять отдельных бойцов команды.</small></article>'+rows+'</section>'
  })
  $('catalog').innerHTML=h||'<p>Ничего не найдено. Попробуй другое название.</p>'
  update()
@@ -799,37 +783,14 @@ function toggleRules(button){
  rules.hidden=!rules.hidden
  button.setAttribute('aria-expanded',String(!rules.hidden))
 }
-const R=D.stress,fs7=Object.keys(R.after.results)
 $('plist').innerHTML=A.map((z,i)=>'<option value="'+i+'">'+esc(z.faction+' / '+z.team)+'</option>').join('')
 function priceTable(){
  let z=A[+$('plist').value]
- $('pbody').innerHTML='<table><tr><th>Боец</th><th>OP</th><th>Δ</th><th>APts</th></tr>'+z.units.map(u=>{
- let a=u.armoury.map(o=>o[1]),d=u.points-u.old
- return '<tr><td>'+esc(u.name)+(u.leader?' ★':'')+(u.status?'<br><small>'+esc(u.status)+'</small>':'')+'</td><td><b>'+(u.points||'—')+'</b></td><td>'+(d>0?'+'+d:d||'·')+'</td><td>'+[...new Set(a)].join('/')+'</td></tr>'}).join('')+'</table><p class="dim">Δ к v0.6 · ★ лидер · APts зависят от оружия</p>'
+ $('pbody').innerHTML='<table><tr><th>Боец</th><th>OP</th><th>APts</th></tr>'+z.units.map(u=>{
+ let a=u.armoury.map(o=>o[1])
+ return '<tr><td>'+esc(u.name)+(u.leader?' ★':'')+(u.status?'<br><small>'+esc(u.status)+'</small>':'')+'</td><td><b>'+(u.points||'—')+'</b></td><td>'+[...new Set(a)].join('/')+'</td></tr>'}).join('')+'</table><p class="dim">★ Лидер · OP за бойца · APts за выбранное оружие</p>'
 }
 $('plist').onchange=priceTable; $('plist').value=49;priceTable()
-$('metric').innerHTML=R.after.metrics.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('')
-const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:3})
-function lineup(x,old){
- return '<p><b>'+(old?'v0.6':'v0.7')+' · '+x.op+' OP · '+x.ap+' APts</b></p>'+x.picks.map(([i,j,o,n])=>{
- let z=A[i],u=z.units[j]
- return '<div class="row"><span class="grow">'+(n>1?n+' × ':'')+esc(u.name)+'<br><small>'+esc(z.team)+' · '+esc(u.armoury[o][0])+'</small></span><em>'+n*(old?u.old:u.points)+'</em></div>'}).join('')
-}
-function loadStress(t,k){
- let p=R.after.results[fs7[t]][k].picks
- resetRoster()
- for(let [i,j,o,n]of p){let id=i+':'+j;for(let l=0;l<n;l++){let q=basket[id]||0;gear[id+':'+q]=o;basket[id]=q+1}}
- go(p[0][0]);page('preview')
-}
-function compare7(){
- let k=+$('metric').value
- $('hint').textContent=['Количество моделей, включая дронов.','Сумма базовых APL до модификаторов.','Общий запас ран.','Сумма W / средний входящий урон от 4 атак на 3+ с уроном 3/4.','Суммарный ожидаемый урон по целям с 4+ и 10 W.','Средний урон до парирования.','Стрельба по целям с 3+ и 14 W.','Стрельба по целям с 5+ и 7 W. Для Blast и Torrent взяты две цели.'][k]
- $('comp').innerHTML='<div class="grid dim"><span>Фракция</span><span>Эталон</span><span>v0.6</span><span>v0.7</span></div>'+fs7.map((f,t)=>{
- let a=R.before.results[f][k],b=R.after.results[f][k],z=A.filter(z=>z.faction===f).sort((a,b)=>R.after.ref[b.team][k]-R.after.ref[a.team][k])[0]
- return '<details><summary class="grid"><span>'+esc(f)+' ›</span><span>'+fmt(R.after.ref[z.team][k])+'</span><span>'+fmt(a.value)+'</span><b>'+fmt(b.value)+'</b></summary><small>Эталон · '+esc(z.team)+'</small>'+lineup(b,false)+'<button onclick="loadStress('+t+','+k+')">Заменить состав на v0.7</button><details><summary>Прежний состав</summary>'+lineup(a,true)+'</details></details>'
- }).join('')
-}
-$('metric').onchange=compare7;compare7()
 
 restoreRoster()
 </script></body></html>

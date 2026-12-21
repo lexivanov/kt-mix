@@ -1,13 +1,27 @@
 import json,csv,sys
 from pathlib import Path
+from site_data import site_data
+
 def read(n):return json.loads(Path(n+'.json').read_text(encoding='utf8'))
-def write_html(raw):
+def write_html(data):
+ raw=json.dumps(site_data(data),ensure_ascii=False,separators=(',',':'))
  t=Path('template.html').read_text(encoding='utf8')
  assert t.count('@@DATA@@')==1
  Path('../index.html').write_text(t.replace('@@DATA@@',raw.replace('<',r'\u003c')),encoding='utf8')
 
-if sys.argv[1:]==['--html-only']:
- write_html(Path('../KT-Mix-DATA.json').read_text(encoding='utf8'))
+def write_prices(data):
+ with open('../prices.csv','w',encoding='utf-8-sig',newline='') as h:
+  w=csv.writer(h,delimiter=';',lineterminator='\n')
+  w.writerow(['Фракция','Команда','Боец','OP','APts','Предел','Статус'])
+  for z in data['teams']:
+   for u in z['units']:
+    costs='/'.join(str(cost) for cost in sorted({cost for _,cost in u['armoury']}))
+    w.writerow([z['faction'],z['team'],u['name'],u['points'],costs,u['max'],u.get('status')])
+
+if sys.argv[1:] in (['--html-only'],['--site']):
+ data=read('../KT-Mix-DATA')
+ write_html(data)
+ if sys.argv[1:]==['--site']:write_prices(data)
  sys.exit()
 
 d=read('draft')
@@ -29,12 +43,7 @@ for key,r in d['stress'].items():
    assert 2<=len(set(i for i,j,o,n in p))<=3 and all(A[i]['faction']==f for i,j,o,n in p)
    assert sum(A[i]['units'][j]['old' if key=='before' else 'points']*n for i,j,o,n in p)==x['op']<=1000
    assert sum(A[i]['units'][j]['armoury'][o][1]*n for i,j,o,n in p)==x['ap']<=6
-with open('../prices.csv','w',encoding='utf-8-sig',newline='') as h:
- w=csv.writer(h,delimiter=';')
- w.writerow(['Фракция','Команда','Боец','OP 0.6','OP 0.7','Разница','Предел','Статус','Обоснование','ID'])
- for z in A:
-  for u in z['units']:
-   w.writerow([z['faction'],z['team'],u['name'],u['old'],u['points'],u['points']-u['old'] if u['points'] else '',u['max'],u.get('status'),u['reason'],u['id']])
 raw=json.dumps(d,ensure_ascii=False,separators=(',',':'))
 Path('../KT-Mix-DATA.json').write_text(raw,encoding='utf8')
-write_html(raw)
+write_html(d)
+write_prices(d)

@@ -6,7 +6,36 @@ function openSite(saved){
  }}).window
 }
 const w=openSite(),g=x=>w.document.getElementById(x),d=JSON.parse(g('data').textContent)
-assert.deepEqual(d,JSON.parse(fs.readFileSync('../KT-Mix-DATA.json')))
+const release=JSON.parse(fs.readFileSync('../KT-Mix-DATA.json'))
+assert(!/v0\.\d|верси[ия] 0\.|стресс-тест|нормировк|медиана|оценка 6\/10|первый тест|поправка до|эталон/i.test(html))
+for(const id of ['stress','diff','method','all'])assert(!g(id))
+for(const field of ['version','stress','method','ratings'])assert(!(field in d))
+assert.deepEqual(d.careRules,release.careRules)
+assert.deepEqual(d.presets,release.presets)
+assert.deepEqual(d.lab.map(r=>r[1]),release.lab.map(r=>r[1]))
+assert(g('core').textContent.includes('Limited'))
+assert(g('core').textContent.includes('Одно спасение за Turning Point'))
+assert.deepEqual(Array.from(g('pbody').querySelectorAll('th'),el=>el.textContent),['Боец','OP','APts'])
+for(const [i,team] of release.teams.entries()){
+ const current=d.teams[i]
+ for(const key of ['team','faction','rules','url'])assert.deepEqual(current[key],team[key])
+ g('plist').value=i
+ g('plist').dispatchEvent(new w.Event('change'))
+ const rows=g('pbody').querySelectorAll('tr')
+ assert.equal(rows.length,team.units.length+1)
+ team.units.forEach((u,j)=>{
+  const unit=current.units[j]
+  for(const key of ['name','points','armoury','leader','max','stats','weapons','traits','careType','care','status'])assert.deepEqual(unit[key],u[key])
+  for(const key of ['old','score','reason','review','adjustOP','utility'])assert(!(key in unit))
+  assert.equal(rows[j+1].cells[1].textContent,u.points||'—')
+  assert.equal(rows[j+1].cells[2].textContent,[...new Set(u.armoury.map(a=>a[1]))].join('/'))
+ })
+}
+g('prices').querySelector('button').click()
+assert.equal(g('team').value,'49')
+g('catalog').querySelector('[aria-controls="rules49"]').click()
+assert(!g('rules49').hidden&&g('rules49').textContent.includes('fusion blaster'))
+console.log('Public rules, cards and prices PASS')
 for(let b of g('presets').children){b.click();console.log(b.textContent,g('total').textContent);assert(g('total').textContent.startsWith('1000/'));assert(!g('status').className)}
 let label=id=>g('carePanel').querySelector('[value="'+id+'"][type=checkbox]').parentElement.textContent
 assert(label('43:6:0').includes('Лечение и спасение'));assert(label('43:1:0').includes('Нужен ремонт'));assert(label('49:2:0').includes('Лечение и спасение'))
@@ -16,15 +45,35 @@ change('1:6:0');assert(label('0:5:0').includes('Нужен медик'));change(
 g('carePanel').querySelector('input[value="0:4:1"]').click();change('11:4:0');assert(label('0:4:1').includes('закрыта'));assert(label('0:4:0').includes('Лечение'));w.removeOne(0,4,0);assert(label('0:4:0').includes('закрыта'))
 g('carePanel').querySelector('button').click();assert(label('0:4:0').includes('Лечение'))
 for(let b of g('lab').querySelectorAll('button')){b.click();assert(g('active').querySelector('details'))}
-for(let i=0;i<d.teams.length;i++)for(let k of ['cheap','expensive']){w.load(i,k);assert(g('total').textContent.startsWith(d.teams[i][k=='cheap'?'lo':'hi']+'/'))}
-console.log('PASS')
-w.example();assert(g('total').textContent.includes('1000/1000 OP · 6/6 APts'));g('diff').querySelector('button').click();console.log(g('diff').textContent.slice(0,200))
-Object.values(d.stress.after.results).forEach((rows,t)=>rows.forEach((x,k)=>{
- w.loadStress(t,k);assert.equal(g('total').textContent,x.op+'/1000 OP · '+x.ap+'/6 APts');assert(!g('status').className,g('status').textContent)
+// Load reference data through the roster API without shipping reports to players.
+function loadPicks(picks){
+ const counts={},weapons={}
+ for(const [i,j,o,n] of picks){
+  const id=i+':'+j
+  for(let copy=0;copy<n;copy++){
+   const index=counts[id]||0
+   weapons[id+':'+index]=o
+   counts[id]=index+1
+  }
+ }
+ w.applyRoster({counts,weapons,choices:[new Set(),new Set()],firstTeam:picks[0][0]})
+}
+for(const [i,team] of release.teams.entries())for(const key of ['cheap','expensive']){
+ loadPicks(team[key].map((n,j)=>[i,j,0,n]))
+ assert(g('total').textContent.startsWith(team[key==='cheap'?'lo':'hi']+'/'))
+}
+w.example()
+assert(g('total').textContent.includes('1000/1000 OP · 6/6 APts'))
+const lineups=Object.values(release.stress.after.results).flat()
+assert.equal(lineups.length,72)
+lineups.forEach(x=>{
+ loadPicks(x.picks)
+ assert.equal(g('total').textContent,x.op+'/1000 OP · '+x.ap+'/6 APts')
+ assert(!g('status').className,g('status').textContent)
  const text=w.rosterText()
  w.applyRoster(w.parseRoster(text))
  assert.equal(w.rosterText(),text)
-}))
+})
 console.log('72 loads PASS')
 
 // Check navigation and interactions against the bundled, offline HTML.
@@ -105,7 +154,8 @@ assert(!ploy(0,'49:0').checked)
 w.clearCart()
 assert.equal(d.teams.length,50)
 assert.equal(d.teams.reduce((n,t)=>n+t.units.length,0),469)
-assert.equal(d.teams.reduce((n,t)=>n+t.count,0),77302)
+assert.equal(release.teams.reduce((n,t)=>n+t.count,0),77302)
+assert.equal(release.teams.flatMap(t=>t.units).filter(u=>u.max&&u.points!==u.old).length,36)
 for(const z of d.teams)for(const key of ['Strategy Ploys','Firefight Ploys'])assert.equal(z.rules[key].length,4)
 console.log('Navigation, roster, weapons and ploys PASS')
 
